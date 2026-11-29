@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Nitro APK](https://github.com/instinctai-dev/openchamber/actions/workflows/nitro-apk.yml/badge.svg)](https://github.com/instinctai-dev/openchamber/actions/workflows/nitro-apk.yml)
-[![Latest debug release](https://img.shields.io/github/v/release/instinctai-dev/openchamber?include_prereleases&label=apk)](https://github.com/instinctai-dev/openchamber/releases/latest)
+[![Latest debug release](https://img.shields.io/github/v/release/instinctai-dev/openchamber?include_prereleases&label=apk)](https://github.com/instinctai-dev/openchamber/releases)
 
 **Nitro Chamber is an open-source workspace for running and reviewing AI coding work on desktop, web, and Android.** It is a fork of [OpenChamber](https://github.com/openchamber/openchamber), rebranded and reworked for a fast, zero-setup start.
 
@@ -68,7 +68,7 @@ Then open the printed local address in a browser, or pair a device with the QR c
 
 ### Android app
 
-Download `nitro-chamber-debug.apk` from the [latest release](https://github.com/instinctai-dev/openchamber/releases/latest) and install it on your phone.
+Download `nitro-chamber-debug.apk` from the [latest release](https://github.com/instinctai-dev/openchamber/releases) and install it on your phone.
 
 The app is a client: it connects to a running Nitro Chamber server (on your machine, over LAN, or through a tunnel/relay). Start the server first, then connect from the app.
 
