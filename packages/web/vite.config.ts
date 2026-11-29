@@ -126,6 +126,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    watch: null, // local sandbox: inotify limit too low for this monorepo
     proxy: {
       '/auth': {
         target: `http://127.0.0.1:${process.env.OPENCHAMBER_PORT || 3001}`,

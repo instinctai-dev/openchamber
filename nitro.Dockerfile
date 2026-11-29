@@ -24,13 +24,12 @@ RUN bun install --frozen-lockfile \
 FROM oven/bun:1
 # The server runs under bun, which cannot launch the bundled node variant of
 # opencode-server, so it resolves the opencode CLI from PATH. Install it
-# globally and link it into /usr/local/bin (always on PATH).
+# globally; in the oven/bun:1 image bun's global bin dir IS /usr/local/bin,
+# which is already on PATH, so no extra linking (a symlink into the same dir
+# is self-referential and breaks the binary).
 RUN bun install -g --trust @opencode/cli@2.4.2 \
-  && echo "BUN_INSTALL=$BUN_INSTALL HOME=$HOME" \
   && GB="$(bun pm -g bin)" && echo "global bin dir: $GB" && ls -la "$GB" \
-  && ln -sf "$GB/opencode" /usr/local/bin/opencode \
-  && ls -la /usr/local/bin/opencode \
-  && /usr/local/bin/opencode --version
+  && command -v opencode && opencode --version
 WORKDIR /app
 COPY --from=build /app /app
 ENV NODE_ENV=production \
