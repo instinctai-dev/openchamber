@@ -2,7 +2,7 @@ export type Locale = 'en' | 'de' | 'fr' | 'nl' | 'zh-CN' | 'zh-TW' | 'uk' | 'es'
 
 export const LOCALES = ['en', 'de', 'fr', 'nl', 'zh-CN', 'zh-TW', 'uk', 'es', 'pt-BR', 'ko', 'pl', 'ja', 'tr', 'ar', 'he'] as const satisfies readonly Locale[];
 
-export const DEFAULT_LOCALE: Locale = 'en';
+export const DEFAULT_LOCALE: Locale = 'ar';
 
 export type LayoutDirection = 'ltr' | 'rtl';
 
@@ -142,19 +142,12 @@ declare global {
 }
 
 export function detectInitialLocale(): Locale {
+  // Nitro Chamber is Arabic-first: a stored choice always wins, everything
+  // else (browser language, host language) falls through to the Arabic
+  // default instead of sniffing navigator.languages.
   const stored = readStoredLocale();
   if (stored) {
     return stored;
-  }
-
-  const hostLanguage = globalThis.window?.__OPENCHAMBER_HOST_LANGUAGE__;
-  if (hostLanguage) {
-    return normalizeLocale(hostLanguage);
-  }
-
-  for (const language of globalThis.window?.navigator.languages ?? []) {
-    const locale = supportedLocale(language);
-    if (locale) return locale;
   }
 
   return DEFAULT_LOCALE;

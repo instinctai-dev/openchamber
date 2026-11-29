@@ -328,18 +328,18 @@ const BOOTSTRAP_MESSAGES: Record<Locale, BootstrapMessages> = {
 
 export const readStoredLocaleForBootstrap = (): Locale => {
   if (typeof window === 'undefined') {
-    return 'en';
+    return 'ar';
   }
 
   try {
     const raw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
     if (!raw) {
-      return 'en';
+      return 'ar';
     }
 
     const parsed = JSON.parse(raw) as { locale?: unknown };
-    return typeof parsed.locale === 'string' ? normalizeLocale(parsed.locale) : 'en';
+    return typeof parsed.locale === 'string' ? normalizeLocale(parsed.locale) : 'ar';
   } catch {
-    return 'en';
+    return 'ar';
   }
 };

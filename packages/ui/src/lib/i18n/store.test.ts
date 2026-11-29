@@ -59,17 +59,17 @@ describe('i18n store', () => {
   beforeEach(resetStore);
   afterEach(resetStore);
 
-  test('keeps the active locale and its dictionary while Arabic loads', async () => {
-    const applied = useI18nStore.getState().setLocale('ar');
+  test('keeps the active locale and its dictionary while Hebrew loads', async () => {
+    const applied = useI18nStore.getState().setLocale('he');
     try {
-      expect(useI18nStore.getState().loadingLocale).toBe('ar');
-      expect(useI18nStore.getState().locale).toBe('en');
+      expect(useI18nStore.getState().loadingLocale).toBe('he');
+      expect(useI18nStore.getState().locale).toBe('ar');
       expect(useI18nStore.getState().dictionary).toBe(defaultDictionary);
     } finally {
       await applied;
     }
     expect(await applied).toBe(true);
-    expect(useI18nStore.getState().locale).toBe('ar');
+    expect(useI18nStore.getState().locale).toBe('he');
   });
 
   test('loads the French dictionary', async () => {
@@ -104,7 +104,7 @@ describe('i18n store', () => {
     try {
       switchRuntimeEndpoint({ apiBaseUrl: 'http://second.test' });
       expect(await restored).toBe(false);
-      expect(useI18nStore.getState().locale).toBe('en');
+      expect(useI18nStore.getState().locale).toBe('ar');
       expect(useI18nStore.getState().loadingLocale).toBeNull();
     } finally {
       switchRuntimeEndpoint(previous);
@@ -138,11 +138,12 @@ describe('i18n store', () => {
     }
   });
 
-  test('startup in the already active English leaves the browser preference unset', async () => {
+  test('startup in the default Arabic leaves the browser preference unset', async () => {
     await withBrowserLanguage('en', async (storage) => {
       useI18nStore.getState().restoreLocale();
       await settle();
-      expect(useI18nStore.getState().locale).toBe('en');
+      // Arabic-first default: the host language does not win over it.
+      expect(useI18nStore.getState().locale).toBe('ar');
       expect(storage.has(LOCALE_STORAGE_KEY)).toBe(false);
 
       expect(await useI18nStore.getState().setLocale('en')).toBe(true);
@@ -185,7 +186,7 @@ describe('i18n store', () => {
           useI18nStore.getState().restoreLocale();
 
           expect(await useI18nStore.getState().applyProfileLocale('fr')).toBe(false);
-          expect(useI18nStore.getState().locale).toBe('en');
+          expect(useI18nStore.getState().locale).toBe('ar');
 
           startup.resolve(dictionaryFor('ar'));
           await settle();
@@ -193,7 +194,8 @@ describe('i18n store', () => {
           expect(useI18nStore.getState().locale).toBe('ar');
           expect(useI18nStore.getState().dictionary['common.language.french']).toBe('French in ar');
           expect(useI18nStore.getState().loadingLocale).toBeNull();
-          expect(JSON.parse(storage.get(LOCALE_STORAGE_KEY) ?? '{}')).toEqual({ locale: 'ar' });
+          // Startup detection of the default locale does not persist a choice.
+          expect(storage.has(LOCALE_STORAGE_KEY)).toBe(false);
         });
       } finally {
         console.error = originalError;

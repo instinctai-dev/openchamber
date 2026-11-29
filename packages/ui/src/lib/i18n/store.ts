@@ -16,7 +16,9 @@ type I18nState = {
   applyProfileLocale: (locale: Locale) => Promise<boolean>;
 };
 
-const dictionaries = new Map<Locale, I18nDictionary>([[DEFAULT_LOCALE, enDict]]);
+// Seed the English dictionary under its own key: it is the fallback for
+// missing keys, not the default locale (Nitro Chamber defaults to Arabic).
+const dictionaries = new Map<Locale, I18nDictionary>([['en', enDict]]);
 
 type DictionaryImporter = (locale: Locale) => Promise<I18nDictionary>;
 
@@ -24,7 +26,7 @@ let dictionaryImporterOverride: DictionaryImporter | undefined;
 
 export function resetI18nDictionaryCacheForTests(): void {
   dictionaries.clear();
-  dictionaries.set(DEFAULT_LOCALE, enDict);
+  dictionaries.set('en', enDict);
 }
 
 export function setI18nDictionaryImporterForTests(importer?: DictionaryImporter): void {
@@ -98,7 +100,10 @@ export const useI18nStore = create<I18nState>()((set, get) => {
   ): Promise<boolean> => {
     const request = Symbol();
     let dictionary = dictionaries.get(locale);
-    const persist = kind !== 'startup' || get().locale !== locale || !dictionary;
+    // Startup detection never persists the default locale just because its
+    // dictionary had to load first; only a detected non-default choice is
+    // worth remembering.
+    const persist = kind !== 'startup' || (get().locale !== locale && !dictionary);
     try {
       if (!dictionary) {
         pendingLoad = request;
@@ -115,7 +120,10 @@ export const useI18nStore = create<I18nState>()((set, get) => {
       if (pendingLoad === request) {
         pendingLoad = undefined;
         set({ locale, dictionary, loadingLocale: null });
-      } else if (get().locale !== locale) {
+      } else if (get().locale !== locale || get().dictionary !== dictionary) {
+        // A competing load stole pendingLoad (e.g. a profile load that then
+        // failed): still land this dictionary when the locale matches, which
+        // matters now that the default locale lazy-loads like any other.
         set({ locale, dictionary });
       }
       return true;
