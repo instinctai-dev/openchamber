@@ -19,7 +19,9 @@ COPY . .
 RUN bun install --frozen-lockfile \
   && bun -e "const r = await fetch('https://github.com/instinctai-dev/openchamber/releases/download/nitro-server-dist/nitro-server-web.tar.gz'); if (!r.ok) throw new Error('bundle download failed: ' + r.status); await Bun.write('/tmp/bundle.tar.gz', await r.arrayBuffer());" \
   && tar -xzf /tmp/bundle.tar.gz -C packages/web \
-  && rm /tmp/bundle.tar.gz
+  && rm /tmp/bundle.tar.gz \
+  && cd packages/web \
+  && bun ./scripts/prepare-opencode-server.mjs
 
 FROM oven/bun:1
 WORKDIR /app
