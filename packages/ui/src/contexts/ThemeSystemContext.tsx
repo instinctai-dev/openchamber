@@ -14,6 +14,7 @@ import { type SettingsSyncedDetail, getSettingsReadRevision, updateDesktopSettin
 import {
   themes,
   getThemeById,
+  resolveThemeId,
   getDefaultTheme,
   DEFAULT_LIGHT_THEME_ID,
   DEFAULT_DARK_THEME_ID,
@@ -179,7 +180,7 @@ export function ThemeSystemProvider({ children, defaultThemeId }: ThemeSystemPro
   }, []);
 
   const getThemeByIdFromAvailable = useCallback(
-    (themeId: string): Theme | undefined => availableThemes.find((theme) => theme.metadata.id === themeId),
+    (themeId: string): Theme | undefined => availableThemes.find((theme) => theme.metadata.id === resolveThemeId(themeId)),
     [availableThemes],
   );
 

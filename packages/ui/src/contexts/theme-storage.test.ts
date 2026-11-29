@@ -299,7 +299,8 @@ describe('settings sync resolution', () => {
       adoptTheme: true,
       settings: { themeId: 'openchamber-dark', useSystemTheme: false, themeVariant: 'light' },
     }, current)).toEqual({
-      themeMode: 'dark', lightThemeId: 'light-theme', darkThemeId: 'openchamber-dark',
+      // Pre-rebrand ids resolve to their Nitro successors on adoption.
+      themeMode: 'dark', lightThemeId: 'light-theme', darkThemeId: 'nitro-dark',
     });
   });
 

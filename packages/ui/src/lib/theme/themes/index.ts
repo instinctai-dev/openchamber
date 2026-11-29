@@ -31,16 +31,17 @@ export const themes: Theme[] = [
   ),
 ];
 
-export function getThemeById(id: string): Theme | undefined {
-  const resolvedId =
-    id === 'app-light' ? 'flexoki-light' :
+export function resolveThemeId(id: string): string {
+  return id === 'app-light' ? 'flexoki-light' :
     id === 'app-dark' ? 'flexoki-dark' :
     // Stored pre-rebrand selections resolve to their Nitro successors.
     id === 'openchamber-light' ? 'nitro-light' :
     id === 'openchamber-dark' ? 'nitro-dark' :
     id;
+}
 
-  return themes.find(theme => theme.metadata.id === resolvedId);
+export function getThemeById(id: string): Theme | undefined {
+  return themes.find(theme => theme.metadata.id === resolveThemeId(id));
 }
 
 export function getDefaultTheme(prefersDark: boolean): Theme {
