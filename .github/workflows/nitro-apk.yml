@@ -1,0 +1,66 @@
+name: Nitro Chamber APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [nitro/rebrand]
+    paths:
+      - 'packages/mobile/**'
+      - 'packages/web/**'
+      - 'packages/ui/**'
+      - '.github/workflows/nitro-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nitro-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-debug:
+    name: Build + release Nitro Chamber debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build Android debug APK
+        run: bun run mobile:build:android:debug
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp packages/mobile/android/app/build/outputs/apk/debug/*.apk out/nitro-chamber-debug.apk
+          ls -la out/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nitro-chamber-debug-apk
+          path: out/nitro-chamber-debug.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="nitro-debug-r${{ github.run_number }}"
+          gh release create "$tag" out/nitro-chamber-debug.apk \
+            --title "Nitro Chamber debug APK (run ${{ github.run_number }})" \
+            --notes "Debug build of Nitro Chamber, the Arabic-first opencode UI forked from OpenChamber. Installs as a normal Android app (allow install from this source). The app connects to a running Nitro Chamber/OpenChamber server; it is not a standalone offline agent." \
+            --prerelease
