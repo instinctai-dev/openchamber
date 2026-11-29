@@ -8,12 +8,14 @@
 
 I am Nitro Chamber, built on opencode.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/references/nitro/nitro-dark.png"><img src="docs/references/nitro/nitro-light.png" alt="Nitro Chamber, Arabic light theme"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/references/nitro/nitro-en-dark.png"><img src="docs/references/nitro/nitro-en-light.png" alt="Nitro Chamber, English light theme"></picture>
 
 <details>
 <summary>More screenshots</summary>
 
-![Nitro dark theme](docs/references/nitro/nitro-dark.png)
+![Nitro dark theme](docs/references/nitro/nitro-en-dark.png)
+![Arabic light theme, the default](docs/references/nitro/nitro-light.png)
+![Arabic dark theme](docs/references/nitro/nitro-dark.png)
 ![Red send action](docs/references/nitro/nitro-send.png)
 
 </details>
