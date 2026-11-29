@@ -1,5 +1,5 @@
 {
-  "appId": "com.openchamber.app",
+  "appId": "com.nitro.chamber",
   "appName": "OpenChamber",
   "webDir": "dist",
   "server": {

@@ -13,8 +13,8 @@
         android:shortcutShortLabel="@string/shortcut_new_session">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.openchamber.app"
-            android:targetClass="com.openchamber.app.MainActivity"
+            android:targetPackage="com.nitro.chamber"
+            android:targetClass="com.nitro.chamber.MainActivity"
             android:data="openchamber://new" />
     </shortcut>
     <shortcut
@@ -23,8 +23,8 @@
         android:icon="@drawable/ic_shortcut_dictate"
         android:shortcutShortLabel="@string/shortcut_dictate">
         <intent
-            android:action="com.openchamber.app.action.DICTATE"
-            android:targetPackage="com.openchamber.app"
-            android:targetClass="com.openchamber.app.DictateShortcut" />
+            android:action="com.nitro.chamber.action.DICTATE"
+            android:targetPackage="com.nitro.chamber"
+            android:targetClass="com.nitro.chamber.DictateShortcut" />
     </shortcut>
 </shortcuts>
