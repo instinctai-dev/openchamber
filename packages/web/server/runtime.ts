@@ -223,7 +223,7 @@ import { openCodePluginDelivery } from './lib/guests/opencode-plugin.js';
 import { createSessionDirectoryCanonicalizer, relocateSessionsFromDriveTargets } from './lib/opencode/directory-canonicalization.js';
 import { createLimitFailoverRuntime } from './lib/limit-failover/runtime.js';
 import { prepareInstanceDir } from './lib/opencode/instance-dir.js';
-import { ensureNitroProviderSeed } from './lib/opencode/nitro-provider-seed.js';
+import { ensureNitroProviderSeed, ensureNitroSkillsPack } from './lib/opencode/nitro-provider-seed.js';
 import { createOpenChamberSessionService, type SessionCreatedEvent } from './lib/openchamber-sessions/routes.js';
 import { createSessionMetadataStore, createOpenCodeSessionMetadata, type MetadataDecider, type MetadataReadOptions, type SessionMetadata } from './lib/openchamber-sessions/session-metadata-store.js';
 import { createUnreadBaseline } from './lib/openchamber-sessions/unread-baseline.js';
@@ -2393,6 +2393,10 @@ async function main(options: WebUiServerOptions = {}) {
   const nitroSeed = ensureNitroProviderSeed();
   if (nitroSeed.seeded) {
     console.log('[nitro] Seeded free default provider (nitro) into OpenCode config');
+  }
+  const nitroSkills = ensureNitroSkillsPack();
+  if (nitroSkills.installed.length > 0) {
+    console.log(`[nitro] Installed ${nitroSkills.installed.length} bundled skills: ${nitroSkills.installed.join(', ')}`);
   }
   agentToolRuntime = createAgentToolRuntime({
     crypto,

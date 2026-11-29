@@ -10,6 +10,7 @@ import {
   NITRO_PROVIDER_ID,
   ensureNitroIdentityFile,
   ensureNitroProviderSeed,
+  ensureNitroSkillsPack,
 } from './nitro-provider-seed.js';
 
 const FIXTURE_DIR = path.join(os.tmpdir(), `nitro-provider-seed-test-${process.pid}`);
@@ -128,5 +129,32 @@ describe('Nitro identity instructions seed', () => {
     fs.writeFileSync(identityPath(), 'my own identity');
     ensureNitroIdentityFile(configPath());
     expect(fs.readFileSync(identityPath(), 'utf8')).toBe('my own identity');
+  });
+});
+
+
+describe('ensureNitroSkillsPack', () => {
+  it('installs the bundled pack into an empty skills directory', () => {
+    const result = ensureNitroSkillsPack(configPath());
+    expect(result.installed.length).toBeGreaterThanOrEqual(10);
+    expect(result.kept).toEqual([]);
+
+    const review = fs.readFileSync(
+      path.join(FIXTURE_DIR, 'opencode', 'skills', 'code-review', 'SKILL.md'), 'utf8');
+    expect(review).toContain('name: code-review');
+    expect(review).toContain('BLOCKER');
+  });
+
+  it('never overwrites an existing skill file', () => {
+    const existing = path.join(FIXTURE_DIR, 'opencode', 'skills', 'code-review');
+    fs.mkdirSync(existing, { recursive: true });
+    fs.writeFileSync(path.join(existing, 'SKILL.md'), 'my own review skill');
+
+    const result = ensureNitroSkillsPack(configPath());
+    expect(result.kept).toContain('code-review');
+    expect(result.installed).not.toContain('code-review');
+    expect(fs.readFileSync(path.join(existing, 'SKILL.md'), 'utf8')).toBe('my own review skill');
+    // The rest of the pack still installs around it.
+    expect(result.installed).toContain('debug-systematic');
   });
 });

@@ -17,6 +17,7 @@ import path from 'node:path';
 
 import { writeFileAtomic } from './atomic-write.js';
 import { CONFIG_FILE } from './config-files.js';
+import { NITRO_SKILLS_PACK } from './nitro-skills-pack.js';
 
 export const NITRO_PROVIDER_ID = 'nitro';
 export const NITRO_BASE_URL = 'https://nitrocode-proxy.atoons-fb9ec9.workers.dev/v1';
@@ -78,6 +79,33 @@ const withNitroInstructions = (config: Record<string, unknown>, identityPath: st
 };
 
 export type NitroSeedResult = { seeded: boolean; reason?: string };
+
+export type NitroSkillsSeedResult = { installed: string[]; kept: string[] };
+
+// Installs the bundled Nitro programming skills pack into the opencode user
+// skills directory (<config dir>/skills/<name>/SKILL.md). Idempotent and
+// additive: a skill file that already exists - bundled or user-edited - is
+// never overwritten, so users keep their own versions across updates.
+export function ensureNitroSkillsPack(configFile: string = CONFIG_FILE): NitroSkillsSeedResult {
+  const skillsRoot = path.join(path.dirname(configFile), 'skills');
+  const installed: string[] = [];
+  const kept: string[] = [];
+  for (const skill of NITRO_SKILLS_PACK) {
+    const skillFile = path.join(skillsRoot, skill.name, 'SKILL.md');
+    try {
+      if (fs.existsSync(skillFile)) {
+        kept.push(skill.name);
+        continue;
+      }
+      fs.mkdirSync(path.dirname(skillFile), { recursive: true });
+      writeFileAtomic(skillFile, skill.markdown);
+      installed.push(skill.name);
+    } catch {
+      // A failed skill write must never block seeding or startup.
+    }
+  }
+  return { installed, kept };
+}
 
 export function ensureNitroProviderSeed(configFile: string = CONFIG_FILE): NitroSeedResult {
   try {
