@@ -72,6 +72,28 @@ bun run dev
 
 Then open the printed local address in a browser. To connect the Android app: start a session on the PC, open the connection/QR dialog from the app, and scan the code - the phone pairs over LAN, no account needed. The first run seeds the free key-less model provider and the Nitro skills pack, so the first prompt works immediately.
 
+### Run beside the opencode CLI (separate sessions)
+
+Use the launcher script instead of `bun run dev`:
+
+```bash
+scripts/nitro-chamber.sh
+```
+
+It starts the server with a Nitro-only opencode config and data directory, so Nitro Chamber's sessions, agents, skills and provider config never mix with a normal `opencode` CLI running on the same machine. Everything lives under `~/.nitro-chamber` (override with `NITRO_HOME`):
+
+| Variable | Default | What it isolates |
+| --- | --- | --- |
+| `OPENCODE_CONFIG_DIR` | `~/.nitro-chamber/opencode-config` | opencode agents, commands, skills, `opencode.json` |
+| `XDG_DATA_HOME` | `~/.nitro-chamber/xdg/data` | opencode sessions and auth (`<dir>/opencode`) |
+| `XDG_CONFIG_HOME` | `~/.nitro-chamber/xdg/config` | XDG config for the server and managed opencode |
+| `OPENCHAMBER_DATA_DIR` | `~/.nitro-chamber/openchamber` | Nitro Chamber settings and device pairings |
+| `OPENCHAMBER_PORT` | `3902` | web server port |
+
+The managed opencode process inherits these variables, which is what keeps its sessions in the Nitro-only data dir; a regular opencode CLI keeps using `~/.config/opencode` and `~/.local/share/opencode`. Provider auth is separate too: add keys in the Nitro Chamber UI, or copy `auth.json` into `~/.nitro-chamber/xdg/data/opencode/`. The seeded free Nitro provider needs no key and works on first run either way.
+
+Memory: the server plus its managed opencode process use roughly 600-650 MB RSS together, and a normal opencode CLI adds a few hundred MB more, so running both side by side fits in about 1-1.2 GB. On a 2 GB machine that is workable, but avoid builds or a heavy browser at the same time.
+
 ### Free hosted server (Render)
 
 A free always-on server you can open in a browser and pair the APK to, no credit card required:
