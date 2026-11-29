@@ -35,6 +35,9 @@ export function getThemeById(id: string): Theme | undefined {
   const resolvedId =
     id === 'app-light' ? 'flexoki-light' :
     id === 'app-dark' ? 'flexoki-dark' :
+    // Stored pre-rebrand selections resolve to their Nitro successors.
+    id === 'openchamber-light' ? 'nitro-light' :
+    id === 'openchamber-dark' ? 'nitro-dark' :
     id;
 
   return themes.find(theme => theme.metadata.id === resolvedId);
