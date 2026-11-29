@@ -510,8 +510,16 @@ html:not(.dark) .oc-composer-surface {
   color: var(--oc-action-disc-bg);
 }
 
+/* Nitro Chamber: an enabled Send disc carries the theme's primary colour
+   (Nitro red in the Nitro themes) with the glyph in primary-foreground.
+   Stop and the idle Send keep the quiet treatment below. */
+.oc-action-disc:not([data-idle]) {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
 button:enabled:hover > .oc-action-disc:not([data-idle]) {
-  background-color: color-mix(in srgb, var(--oc-action-disc-fg) 90%, var(--oc-action-disc-bg));
+  background-color: color-mix(in srgb, var(--primary) 88%, var(--oc-action-disc-bg));
 }
 
 .oc-action-disc[data-idle] {
