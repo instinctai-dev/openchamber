@@ -223,6 +223,7 @@ import { openCodePluginDelivery } from './lib/guests/opencode-plugin.js';
 import { createSessionDirectoryCanonicalizer, relocateSessionsFromDriveTargets } from './lib/opencode/directory-canonicalization.js';
 import { createLimitFailoverRuntime } from './lib/limit-failover/runtime.js';
 import { prepareInstanceDir } from './lib/opencode/instance-dir.js';
+import { ensureNitroProviderSeed } from './lib/opencode/nitro-provider-seed.js';
 import { createOpenChamberSessionService, type SessionCreatedEvent } from './lib/openchamber-sessions/routes.js';
 import { createSessionMetadataStore, createOpenCodeSessionMetadata, type MetadataDecider, type MetadataReadOptions, type SessionMetadata } from './lib/openchamber-sessions/session-metadata-store.js';
 import { createUnreadBaseline } from './lib/openchamber-sessions/unread-baseline.js';
@@ -2387,6 +2388,12 @@ async function main(options: WebUiServerOptions = {}) {
       ? process.env.OPENCHAMBER_HOST.trim()
       : '127.0.0.1');
   const instanceDir = await prepareInstanceDir({ fsPromises, path, dataDir: OPENCHAMBER_DATA_DIR });
+  // Nitro fork: make the first-run experience work out of the box by seeding
+  // the free key-less provider into the OpenCode user config when none exists.
+  const nitroSeed = ensureNitroProviderSeed();
+  if (nitroSeed.seeded) {
+    console.log('[nitro] Seeded free default provider (nitro) into OpenCode config');
+  }
   agentToolRuntime = createAgentToolRuntime({
     crypto,
     fsPromises,
