@@ -1,6 +1,7 @@
 
 import { AgentUnavailableError } from "./agent-unavailable-error"
 import { readFolderAgents } from "./folder-agents"
+import { NITRO_IDENTITY_DESCRIPTION, NITRO_IDENTITY_INSTRUCTION } from "./nitro-identity"
 import { requireLocationPlugins, waitForLocationPlugins } from "./location-plugins"
 import { isLocationNotFoundError } from "./location-errors"
 import { ClientError, OpenCode, type OpenCodeClient } from "@opencode/client"
@@ -934,6 +935,23 @@ class OpencodeService {
         metadata: params?.metadata,
       }),
     )
+    // Nitro: admit the Nitro Chamber identity into every new session from the
+    // client side, so it holds on any connected server - not only servers that
+    // ran the Nitro server-side seed. A server too old for session.synthetic
+    // simply keeps the session without the identity.
+    try {
+      await call("session.synthetic", () =>
+        this.clientFor(directory).session.synthetic({
+          sessionID: info.id,
+          id: ascendingId("msg"),
+          text: NITRO_IDENTITY_INSTRUCTION,
+          description: NITRO_IDENTITY_DESCRIPTION,
+          resume: false,
+        }),
+      )
+    } catch {
+      // Identity injection is best-effort; session creation already succeeded.
+    }
     return projectSession(info)
   }
 

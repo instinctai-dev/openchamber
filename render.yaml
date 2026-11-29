@@ -1,0 +1,14 @@
+# Render blueprint for a free Nitro Chamber server.
+# Deploy: render.com -> New -> Blueprint -> pick this repo, or New -> Web Service
+# with the Docker runtime (nitro.Dockerfile is detected automatically).
+# Set OPENCHAMBER_UI_PASSWORD when prompted; never commit it.
+services:
+  - type: web
+    name: nitro-chamber
+    runtime: docker
+    dockerfilePath: ./nitro.Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: OPENCHAMBER_UI_PASSWORD
+        sync: false

@@ -225,6 +225,25 @@ describe("request fidelity", () => {
     expect(model).toEqual({ id: "gpt-5.6-luna", providerID: "openai" })
   })
 
+  test("a new session carries the Nitro Chamber identity as a synthetic message", async () => {
+    responses.push(json({ data: sessionInfo }))
+    await opencodeClient.createSession({}, "/repo/app")
+    const identity = requests.find((r) =>
+      r.body !== null && typeof r.body === "object" && "text" in r.body
+        && String((r.body as { text: unknown }).text).includes("Nitro Chamber"))
+    expect(identity).toBeDefined()
+    const body = z.object({ id: z.string().startsWith("msg_"), text: z.string(), description: z.string().optional() }).parse(identity!.body)
+    expect(body.text).toContain("نيترو تشامبر")
+    expect(body.text).toContain("built on opencode")
+  })
+
+  test("session creation succeeds even when the server rejects the identity injection", async () => {
+    responses.push(json({ data: sessionInfo }))
+    responses.push(new Error("old server without session.synthetic"))
+    const session = await opencodeClient.createSession({}, "/repo/app")
+    expect(session.id).toBe("ses_1")
+  })
+
   test("releasing a location names its directory, never OpenCode's own", async () => {
     opencodeClient.setDirectory("/repo/current")
     responses.push(noContent())

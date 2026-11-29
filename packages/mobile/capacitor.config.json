@@ -1,6 +1,6 @@
 {
   "appId": "com.nitro.chamber",
-  "appName": "OpenChamber",
+  "appName": "Nitro Chamber",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

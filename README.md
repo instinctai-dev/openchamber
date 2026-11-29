@@ -59,14 +59,29 @@ Inherited from OpenChamber:
 
 ## Getting started
 
-### Run the server
+### Run the server on your PC
+
+Needs [Bun](https://bun.sh) (`curl -fsSL https://bun.sh/install | bash`).
 
 ```bash
+git clone https://github.com/instinctai-dev/openchamber.git
+cd openchamber
 bun install
 bun run dev
 ```
 
-Then open the printed local address in a browser, or pair a device with the QR code in the mobile app.
+Then open the printed local address in a browser. To connect the Android app: start a session on the PC, open the connection/QR dialog from the app, and scan the code - the phone pairs over LAN, no account needed. The first run seeds the free key-less model provider and the Nitro skills pack, so the first prompt works immediately.
+
+### Free hosted server (Render)
+
+A free always-on server you can open in a browser and pair the APK to, no credit card required:
+
+1. Sign up at [render.com](https://render.com) (email or GitHub login).
+2. New -> Blueprint, pick this repo. Render reads [render.yaml](render.yaml) and builds [nitro.Dockerfile](nitro.Dockerfile).
+3. When prompted, set `OPENCHAMBER_UI_PASSWORD` - this password gates the web UI and device pairing. Keep it secret.
+4. Open the `onrender.com` URL, log in with that password, and pair the APK from the QR dialog.
+
+Free-tier limits to know: 512 MB RAM (light use is fine, very heavy sessions can run out of memory), the service sleeps after ~15 minutes idle (the first request after idle waits ~30-60 seconds while it wakes), and the disk is ephemeral, so sessions and settings reset on redeploy. For a bigger free machine, Oracle Cloud Always Free (4 ARM cores, 24 GB RAM) works but asks for a card at signup.
 
 ### Android app
 
