@@ -371,7 +371,7 @@ export const registerPluginRoutes = (app: Application, dependencies: PluginRoute
       }
       if (!isPluginSwitchAvailable()) {
         return res.status(409).json({
-          error: 'Plugin switches apply only to the OpenCode OpenChamber starts',
+          error: 'Plugin switches apply only to the OpenCode Nitro Chamber starts',
           code: 'SWITCH_UNAVAILABLE',
         });
       }
@@ -401,7 +401,7 @@ export const registerPluginRoutes = (app: Application, dependencies: PluginRoute
       }
       if (!isPluginSwitchAvailable()) {
         return res.status(409).json({
-          error: 'Plugin switches apply only to the OpenCode OpenChamber starts',
+          error: 'Plugin switches apply only to the OpenCode Nitro Chamber starts',
           code: 'SWITCH_UNAVAILABLE',
         });
       }

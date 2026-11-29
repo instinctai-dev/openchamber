@@ -86,7 +86,7 @@ const loadWebAuthn = () => {
 
 const DEFAULT_STORE_VERSION = 1;
 const DEFAULT_CHALLENGE_TTL_MS = 5 * 60 * 1000;
-const DEFAULT_RP_NAME = 'OpenChamber';
+const DEFAULT_RP_NAME = 'Nitro Chamber';
 
 const OPENCHAMBER_DATA_DIR = process.env.OPENCHAMBER_DATA_DIR
   ? path.resolve(process.env.OPENCHAMBER_DATA_DIR)
@@ -457,7 +457,7 @@ export const createUiPasskeys = ({
       rpID,
       userID,
       userName: 'openchamber-ui',
-      userDisplayName: 'OpenChamber UI',
+      userDisplayName: 'Nitro Chamber UI',
       attestationType: 'none',
       excludeCredentials: getPasskeysForRpId(store, rpID).map((passkey) => ({
         id: passkey.id,
@@ -599,7 +599,7 @@ export const createUiPasskeys = ({
     const passkey = store.passkeys.find((item) => item.id === (hasProperties(response) ? response.id : undefined));
 
     if (!passkey) {
-      const error: Error & { statusCode?: number } = new Error('That passkey is not registered for this OpenChamber instance');
+      const error: Error & { statusCode?: number } = new Error('That passkey is not registered for this Nitro Chamber instance');
       error.statusCode = 404;
       throw error;
     }

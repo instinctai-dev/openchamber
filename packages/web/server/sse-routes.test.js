@@ -157,7 +157,7 @@ describe('local SSE routes', () => {
     }
   });
 
-  it('serves OpenChamber SSE with nginx-safe headers', () => {
+  it('serves Nitro Chamber SSE with nginx-safe headers', () => {
     const { app, getRoute } = createRouteRegistry();
     const clients = new Set();
 
@@ -187,7 +187,7 @@ describe('local SSE routes', () => {
     expect(clients.has(res)).toBe(false);
   });
 
-  it('beats the OpenChamber SSE at the interval the client asks for, held between 15 and 30 s', () => {
+  it('beats the Nitro Chamber SSE at the interval the client asks for, held between 15 and 30 s', () => {
     vi.useFakeTimers();
     try {
       const { app, getRoute } = createRouteRegistry();

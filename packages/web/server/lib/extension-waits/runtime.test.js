@@ -650,7 +650,7 @@ describe('createExtensionWaitsRuntime', () => {
       const { runtime, openCode, advance, removed } = await createRuntime({ catalog: [] });
 
       const answer = await startScript(runtime, { code: CODE, minutes: 5 });
-      expect(answer.waiting).toMatchObject({ source: 'script', extension: 'OpenChamber', title: 'Script', label: 'every 5 minutes', args: { code: CODE, minutes: 5, hours: 24 }, status: 'waiting' });
+      expect(answer.waiting).toMatchObject({ source: 'script', extension: 'Nitro Chamber', title: 'Script', label: 'every 5 minutes', args: { code: CODE, minutes: 5, hours: 24 }, status: 'waiting' });
       expect(openCode.state.created).toMatchObject([{
         sessionID: SESSION,
         trigger: { type: 'every', every: '5 minutes' },
@@ -849,7 +849,7 @@ describe('createExtensionWaitsRuntime', () => {
       const { runtime, service, openCode, advance, removed } = await createRuntime({ catalog: [] });
 
       const answer = await startTimer(runtime, { minutes: 5 });
-      expect(answer.waiting).toMatchObject({ source: 'timer', extension: 'OpenChamber', title: 'Timer', label: '5 min', args: { minutes: 5 }, status: 'waiting' });
+      expect(answer.waiting).toMatchObject({ source: 'timer', extension: 'Nitro Chamber', title: 'Timer', label: '5 min', args: { minutes: 5 }, status: 'waiting' });
       expect(answer.next).toContain('in 5 minutes');
 
       await advance(4 * MINUTE);
@@ -905,8 +905,8 @@ describe('createExtensionWaitsRuntime', () => {
     });
 
     it('is a source wait.list names, beside the extensions\' ones', async () => {
-      const timerSource = { source: 'timer', extension: 'OpenChamber', title: 'Timer', params: { minutes: { type: 'number', required: true } } };
-      const scriptSource = { source: 'script', extension: 'OpenChamber', title: 'Script', params: { code: { type: 'string', required: true } } };
+      const timerSource = { source: 'timer', extension: 'Nitro Chamber', title: 'Timer', params: { minutes: { type: 'number', required: true } } };
+      const scriptSource = { source: 'script', extension: 'Nitro Chamber', title: 'Script', params: { code: { type: 'string', required: true } } };
       const alone = await createRuntime({ catalog: [] });
       expect((await alone.runtime.listWaits(SESSION)).sources).toMatchObject([timerSource, scriptSource]);
       const beside = await createRuntime();

@@ -275,7 +275,7 @@ const isOperatorChild = async (readSession: NonNullable<RenderPageDependencies['
 
 export const createRenderPageAction = ({ isEnabled, pageAnswers, hasUnreadChat, readSession = async () => null, laterPages = null, sharePages = null }: RenderPageDependencies) => async (input: ControlInput, { sessionId, callId, directory, signal }: RenderPageContext = {}) => {
   if (!await isEnabled()) {
-    throw new OpenChamberControlError('The render tool is turned off in OpenChamber settings', 403);
+    throw new OpenChamberControlError('The render tool is turned off in Nitro Chamber settings', 403);
   }
   if ((input.awaitAnswer === true || input.answerLater === true) && sessionId && await isOperatorChild(readSession, sessionId)) {
     throw new OpenChamberControlError(OPERATOR_CHILD_REFUSAL, 403);

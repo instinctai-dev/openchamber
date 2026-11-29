@@ -515,7 +515,7 @@ describe('opencode plugins data layer', () => {
     expect(fs.existsSync(linkPath)).toBe(false);
   });
 
-  test('records a switch in OpenChamber and leaves the OpenCode config alone', () => {
+  test('records a switch in Nitro Chamber and leaves the OpenCode config alone', () => {
     const userRule = { action: 'integration.use', resource: 'skill:other', effect: 'deny' };
     writeJson(userConfigPath, { plugins: ['leakshield'], policies: [userRule] });
     const id = plugins.encodePluginId('config', 'user:leakshield');
@@ -567,7 +567,7 @@ describe('opencode plugins data layer', () => {
       changed: false,
     });
     expect(readJson(userConfigPath).policies).toEqual([userRule]);
-    // OpenChamber's own state is on; the user's rule still denies the plugin.
+    // Nitro Chamber's own state is on; the user's rule still denies the plugin.
     expect(plugins.listPluginEntries(projectDir, switchStore)[0].switchState).toBe('on');
   });
 

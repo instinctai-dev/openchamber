@@ -935,7 +935,7 @@ export const createOpenCodeEnvRuntime = (deps: OpenCodeEnvDependencies) => {
   const createConfiguredOpencodeBinaryError = (raw: string, normalized: string | null) => {
     const configured = raw.trim();
     const candidate = normalized !== null && normalized.trim().length > 0 ? normalized.trim() : configured;
-    const messageSuffix = 'OpenChamber needs the standalone opencode CLI. Install it and set settings.opencodeBinary to the CLI path, for example ~/.opencode/bin/opencode, or leave the setting empty to use PATH lookup.';
+    const messageSuffix = 'Nitro Chamber needs the standalone opencode CLI. Install it and set settings.opencodeBinary to the CLI path, for example ~/.opencode/bin/opencode, or leave the setting empty to use PATH lookup.';
     const error: NodeJS.ErrnoException = (() => {
       if (isKnownOpenCodeDesktopAppPath(candidate) || isKnownOpenCodeDesktopAppPath(configured)) {
         const platformName = process.platform === 'win32' ? 'Windows desktop app install' : 'macOS desktop app bundle';
@@ -969,7 +969,7 @@ export const createOpenCodeEnvRuntime = (deps: OpenCodeEnvDependencies) => {
   };
 
   const createConfiguredWslOpencodeError = (raw: string) => new Error(
-    `Configured settings.opencodeBinary uses WSL but OpenChamber could not resolve a WSL OpenCode command: ${raw}. Ensure WSL is available and opencode is installed in the configured distro.`
+    `Configured settings.opencodeBinary uses WSL but Nitro Chamber could not resolve a WSL OpenCode command: ${raw}. Ensure WSL is available and opencode is installed in the configured distro.`
   );
 
   const normalizeOpencodeBinarySetting = (raw: string) => {
@@ -993,7 +993,7 @@ export const createOpenCodeEnvRuntime = (deps: OpenCodeEnvDependencies) => {
 
   const createPinnedOpencodeBinaryError = (candidate: string) => {
     const error: NodeJS.ErrnoException = new Error(
-      `The OpenCode CLI pinned by your administrator (opencodeBinary in the OpenChamber policy file) is missing or not executable: ${candidate}. `
+      `The OpenCode CLI pinned by your administrator (opencodeBinary in the Nitro Chamber policy file) is missing or not executable: ${candidate}. `
       + 'Ask your administrator to install the standalone opencode CLI at that path or update the policy.'
     );
     error.code = 'OPENCODE_BINARY_INVALID';
@@ -1068,7 +1068,7 @@ export const createOpenCodeEnvRuntime = (deps: OpenCodeEnvDependencies) => {
         if (strict) {
           throw createConfiguredWslOpencodeError(raw);
         }
-        console.warn(`Configured settings.opencodeBinary uses WSL, which is no longer supported by OpenChamber desktop: ${raw}`);
+        console.warn(`Configured settings.opencodeBinary uses WSL, which is no longer supported by Nitro Chamber desktop: ${raw}`);
         return null;
       }
 
@@ -1077,7 +1077,7 @@ export const createOpenCodeEnvRuntime = (deps: OpenCodeEnvDependencies) => {
         if (strict) {
           throw createConfiguredWslOpencodeError(raw);
         }
-        console.warn(`Configured settings.opencodeBinary points to WSL, which is no longer supported by OpenChamber desktop: ${raw}`);
+        console.warn(`Configured settings.opencodeBinary points to WSL, which is no longer supported by Nitro Chamber desktop: ${raw}`);
         return null;
       }
 

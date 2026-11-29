@@ -124,10 +124,10 @@ const toControlError = (cause: unknown, model: string) => {
   const tag = controlErrorFields(cause)?._tag;
   const message = asNonEmptyString(controlErrorFields(cause)?.message) || 'Image generation failed';
   if (tag === 'ModelNotFoundError') {
-    return new OpenChamberControlError(`The image model ${model} is no longer available. Ask the user to choose another in Settings > General > OpenChamber Tools`, 409);
+    return new OpenChamberControlError(`The image model ${model} is no longer available. Ask the user to choose another in Settings > General > Nitro Chamber Tools`, 409);
   }
   if (tag === 'UnsupportedModelError') {
-    return new OpenChamberControlError(`${model} cannot generate images. Ask the user to choose an image model in Settings > General > OpenChamber Tools`, 409);
+    return new OpenChamberControlError(`${model} cannot generate images. Ask the user to choose an image model in Settings > General > Nitro Chamber Tools`, 409);
   }
   if (tag === 'ProviderRequestError') return new OpenChamberControlError(`The provider refused: ${message}`, 502);
   if (tag === 'InvalidRequestError') return new OpenChamberControlError(message, 400);

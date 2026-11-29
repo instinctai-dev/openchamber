@@ -25,7 +25,7 @@ export async function restartOpenCodeWithFeedback(t: TranslateFn): Promise<boole
   } catch (error) {
     if (!isCurrent()) return false;
     // SAFETY: reloadOpenCodeConfiguration tags the Error it raises with
-    // `requiresManualRestart` when OpenCode runs outside OpenChamber.
+    // `requiresManualRestart` when OpenCode runs outside Nitro Chamber.
     if ((error as Error & { requiresManualRestart?: boolean })?.requiresManualRestart) {
       toast.warning(t('settings.openchamber.opencodeCli.restart.external'));
       return false;

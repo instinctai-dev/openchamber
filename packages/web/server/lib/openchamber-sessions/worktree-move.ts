@@ -114,7 +114,7 @@ export const createSessionWorktreeMover = (dependencies: WorktreeMoverDependenci
   const findStash = async (directory: string, predicate: (entry: ControlErrorStash) => boolean) => (await listStashes(directory)).find(predicate) ?? null;
 
   const carryChanges = async ({ source, destination, sessionId, name, paths }: { source: string; destination: string; sessionId: string; name: string; paths: string[] }) => {
-    const message = `OpenChamber: session ${sessionId} moved to worktree ${name}`;
+    const message = `Nitro Chamber: session ${sessionId} moved to worktree ${name}`;
     const before = new Set((await listStashes(source)).map((entry) => entry.hash));
     await stashPush(source, { message, paths: paths.map((filePath) => path.resolve(source, filePath)) });
     let stash;

@@ -111,7 +111,7 @@ describe("catalogRefreshTasks", () => {
 
   test("a config rebuild re-reads every list a config file can carry", () => {
     // Agents, commands, skills, MCP servers, plugins and providers all live
-    // in config, and OpenChamber's own plugin injection is one of them. So
+    // in config, and Nitro Chamber's own plugin injection is one of them. So
     // does the web search choice.
     expect(catalogRefreshTasks("config")).toHaveLength(7);
   });

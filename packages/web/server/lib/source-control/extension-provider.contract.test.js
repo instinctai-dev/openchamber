@@ -385,7 +385,7 @@ describe('a service-owned source-control login through the running host', () => 
     manifest.openchamber.contributes.service.entry = 'main.js';
     const contribution = manifest.openchamber.contributes.sourceControl;
     delete contribution.token;
-    contribution.login = { kind: 'service', hint: 'Run forge auth login on the OpenChamber server' };
+    contribution.login = { kind: 'service', hint: 'Run forge auth login on the Nitro Chamber server' };
     fs.writeFileSync(path.join(packageRoot, 'package.json'), JSON.stringify(manifest));
     const build = spawnSync('bun', [fileURLToPath(new URL('../../../../sdk/scripts/bundle-guest.ts', import.meta.url)), '--node',
       fileURLToPath(new URL('./test-support/service-login.ts', import.meta.url)), path.join(packageRoot, 'main.js')], { encoding: 'utf8' });

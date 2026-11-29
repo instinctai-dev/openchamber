@@ -29,7 +29,7 @@ const json = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json" } })
 const noContent = () => new Response(null, { status: 204 })
 const settle = () => new Promise((resolve) => setImmediate(resolve))
-// What the OpenChamber proxy answers when the prompt never reached OpenCode.
+// What the Nitro Chamber proxy answers when the prompt never reached OpenCode.
 const unreachable = () => new Response('{"error":"OpenCode service unavailable"}', {
   status: 503, headers: { "content-type": "application/json", "x-openchamber-error": "opencode-unreachable" },
 })
@@ -126,7 +126,7 @@ beforeEach(() => {
 
 describe('runtime routing responses', () => {
   const routingFailureSchema = z.object({ message: z.string(), status: z.number() })
-  const html = () => new Response('<!doctype html><title>OpenChamber</title>', { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } })
+  const html = () => new Response('<!doctype html><title>Nitro Chamber</title>', { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } })
   const rejectedMessage = async (params: Parameters<typeof opencodeClient.sendMessage>[0]) => {
     try {
       await opencodeClient.sendMessage(params)
@@ -175,7 +175,7 @@ describe('runtime routing responses', () => {
 })
 
 describe("request fidelity", () => {
-  test("project creation uses the OpenChamber directory route", async () => {
+  test("project creation uses the Nitro Chamber directory route", async () => {
     responses.push(json({ success: true, restarted: false, path: "/repo/new" }))
     expect(await opencodeClient.createDirectory("/repo/new", { asProject: true }))
       .toEqual({ success: true, path: "/repo/new" })
@@ -184,7 +184,7 @@ describe("request fidelity", () => {
     expect(requests[0].body).toEqual({ path: "/repo/new", create: true })
   })
 
-  test("project activation uses the OpenChamber directory route without creation", async () => {
+  test("project activation uses the Nitro Chamber directory route without creation", async () => {
     const result = { success: true, restarted: false, path: "/repo/existing" }
     responses.push(json(result))
     expect(await opencodeClient.setOpenCodeWorkingDirectory("/repo/existing")).toEqual(result)

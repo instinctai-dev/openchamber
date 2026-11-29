@@ -27,7 +27,7 @@ export const OpenCodeCompatibilityGate: React.FC<React.PropsWithChildren<{ enabl
         const result = await request;
         if (result && mounted && revision === generation.current) setCompatibility(result);
       } catch {
-        // An unavailable host or an older OpenChamber host keeps its existing
+        // An unavailable host or an older Nitro Chamber host keeps its existing
         // connection UI. Failed reads never dismiss a known incompatible CLI.
       }
     };

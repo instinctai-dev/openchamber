@@ -149,9 +149,9 @@ describe('getDictationStartOptions', () => {
             sttLanguage: '',
             sttEndpointPath: '',
         });
-        setTranscriptionPrompt('  Español e inglés.\nTérminos: OpenChamber  ');
+        setTranscriptionPrompt('  Español e inglés.\nTérminos: Nitro Chamber  ');
 
-        expect(getDictationStartOptions().openaiCompatible?.prompt).toBe('Español e inglés.\nTérminos: OpenChamber');
+        expect(getDictationStartOptions().openaiCompatible?.prompt).toBe('Español e inglés.\nTérminos: Nitro Chamber');
 
         useConfigStore.setState({ sttProvider: 'local' });
         expect(JSON.stringify(getDictationStartOptions())).not.toContain('prompt');

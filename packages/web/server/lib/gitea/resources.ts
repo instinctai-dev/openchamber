@@ -298,7 +298,7 @@ export function createGiteaResourceService({
       const history = closed.reduce<JsonObject | null>((newest, candidate) => (!newest || greater(candidate.number, newest.number) ? candidate : newest), null);
       return { raw: null, history };
     }
-    throw malformed(`${providerLabel} repository has more open pull requests than OpenChamber scans for a branch`);
+    throw malformed(`${providerLabel} repository has more open pull requests than Nitro Chamber scans for a branch`);
   };
 
   const compactProject = (project: GiteaProject) => ({ id: project.id, owner: project.owner, name: project.name });
@@ -433,10 +433,10 @@ export function createGiteaResourceService({
       const repo = repoPath(target.project);
       const [comments, reviews, diffText, changedFiles, ci, headProject, commits, references, viewer] = await Promise.all([
         readIssueComments(target.project, number),
-        client.collection(`${repo}/pulls/${number}/reviews`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than OpenChamber reads` }),
+        client.collection(`${repo}/pulls/${number}/reviews`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than Nitro Chamber reads` }),
         options.includeDiff ? client.text(`${repo}/pulls/${number}.diff`) : Promise.resolve(''),
         options.includeDiff
-          ? client.collection(`${repo}/pulls/${number}/files`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more changed files than OpenChamber reads` })
+          ? client.collection(`${repo}/pulls/${number}/files`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more changed files than Nitro Chamber reads` })
           : Promise.resolve([]),
         readCI(target.project, request.headSha),
         headProjectOf(raw, target, net.targets),
@@ -534,7 +534,7 @@ export function createGiteaResourceService({
     async projectBranches(directory: string, selector?: Selector, remote?: Remote) {
       const { target } = await network(directory, selector, remote, { requireComplete: true });
       const branches = await client.collection(`${repoPath(target.project)}/branches`, {}, {
-        limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} repository has more branches than OpenChamber reads`,
+        limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} repository has more branches than Nitro Chamber reads`,
       });
       return branches.map((branch) => {
         const name = field(branch, 'name');
@@ -822,7 +822,7 @@ export function createGiteaResourceService({
       const add = wanted.filter((login) => !currentLogins.includes(login));
       const remove = currentLogins.filter((login) => !wanted.includes(login));
       if (remove.length) {
-        const reviews = await client.collection(`${repoPath(repo)}/pulls/${providerTarget.number}/reviews`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than OpenChamber reads` });
+        const reviews = await client.collection(`${repoPath(repo)}/pulls/${providerTarget.number}/reviews`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than Nitro Chamber reads` });
         const reviewed = remove.filter((login) => reviews.some((review) => plainObject(review) && field(review.user, 'login') === login
           && SUBMITTED_REVIEW_STATES.has(review.state) && review.dismissed !== true));
         if (reviewed.length) {

@@ -37,7 +37,7 @@ const contribution = (overrides = {}) => ({
   },
   ...overrides,
 });
-const guest = { name: 'Forge for OpenChamber', version: '1.2.0' };
+const guest = { name: 'Forge for Nitro Chamber', version: '1.2.0' };
 const build = (overrides, guestId = 'forge') => buildExtensionDescriptor({ guestId, contribution: contribution(overrides), guest });
 const threadPatternOf = (overrides) => build(overrides).urls.thread.pattern;
 

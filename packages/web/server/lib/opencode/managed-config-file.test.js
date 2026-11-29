@@ -125,7 +125,7 @@ describe('managed OpenCode config file', () => {
       listExtensionPluginDirectories: async () => ['/pkg/plugin'],
     });
     const childEnv = await runtime.buildManagedChildEnv();
-    // The user's own copy of the same folder is not listed twice; ours come after OpenChamber's.
+    // The user's own copy of the same folder is not listed twice; ours come after Nitro Chamber's.
     expect(JSON.parse(childEnv.OPENCODE_CONFIG_CONTENT).plugins).toEqual([
       '-opencode.browser', '-opencode.tool.automation', path.join(dataDir, 'agent-tool', 'openchamber-agent-tool'), titleDirectory, '/pkg/plugin',
     ]);

@@ -260,7 +260,7 @@ export function createLaterPages({
       }, [sessionId]);
     } catch (error) {
       if (error instanceof OpenChamberControlError) throw error;
-      throw new OpenChamberControlError(`OpenChamber could not save the page, so it cannot take a later answer: ${controlErrorFields(error)?.message ?? error}`, 500);
+      throw new OpenChamberControlError(`Nitro Chamber could not save the page, so it cannot take a later answer: ${controlErrorFields(error)?.message ?? error}`, 500);
     }
   };
 
@@ -283,7 +283,7 @@ export function createLaterPages({
         };
       }, [sessionId]);
     } catch (error) {
-      throw new OpenChamberControlError(`OpenChamber could not save the answer, so the page stays open: ${controlErrorFields(error)?.message ?? error}`, 500);
+      throw new OpenChamberControlError(`Nitro Chamber could not save the answer, so the page stays open: ${controlErrorFields(error)?.message ?? error}`, 500);
     }
     if (!changed) throw new OpenChamberControlError('This page is no longer waiting for an answer', 404);
     arm(key, 0);

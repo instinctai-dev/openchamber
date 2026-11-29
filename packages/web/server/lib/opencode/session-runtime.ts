@@ -106,7 +106,7 @@ const RESTART_RESUME_RETRY_MS = 15 * 1000;
 const RESTART_RESUME_ATTEMPTS = 3;
 const RESTART_RESUME_TIMEOUT_MS = 15 * 1000;
 const RESTART_RESUME_TEXT =
-  'OpenChamber restarted OpenCode while a response was still running. Continue from where you left off without repeating completed work.';
+  'Nitro Chamber restarted OpenCode while a response was still running. Continue from where you left off without repeating completed work.';
 
 const extractSessionStatusUpdate = (input: JsonValue | undefined) => {
   const payload = eventFields(input);

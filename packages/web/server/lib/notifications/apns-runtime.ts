@@ -531,7 +531,7 @@ export const createApnsRuntime = (deps: ApnsDependencies) => {
 
   const sendViaRelay = async (deviceTokens: string[], payload: ApnsPayload, relay: RelayConfig, environment: ApnsEnvironment) => {
     const tokens = deviceTokens.slice(0, 100);
-    const title = payload?.title && payload.title.length > 0 ? payload.title : 'OpenChamber';
+    const title = payload?.title && payload.title.length > 0 ? payload.title : 'Nitro Chamber';
     const { privateKey, publicJwk } = await getOrCreateRelayKeypair();
     const ts = Date.now();
     const sig = signRelayMessage(privateKey, `${ts}.${[...tokens].sort().join(',')}.${title}`);

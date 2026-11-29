@@ -32,9 +32,9 @@ const GIT_VERSION_FLOOR = Object.freeze({ major: 2, minor: 29, patch: 0 });
 const GIT_VERSION_FLOOR_TEXT = '2.29';
 
 export const SNAPSHOT_IDENTITY = Object.freeze({
-  GIT_AUTHOR_NAME: 'OpenChamber',
+  GIT_AUTHOR_NAME: 'Nitro Chamber',
   GIT_AUTHOR_EMAIL: 'spaces@openchamber.invalid',
-  GIT_COMMITTER_NAME: 'OpenChamber',
+  GIT_COMMITTER_NAME: 'Nitro Chamber',
   GIT_COMMITTER_EMAIL: 'spaces@openchamber.invalid',
 });
 

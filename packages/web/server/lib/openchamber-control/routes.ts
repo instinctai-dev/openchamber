@@ -48,7 +48,7 @@ export const registerOpenChamberControlRoutes = (app: Application, { controlServ
       const data = await controlService.execute(action, input, body?.contextDirectory, { signal: controller.signal });
       return res.json(data);
     } catch (error) {
-      const controlError = asControlError(error, 'OpenChamber control action failed');
+      const controlError = asControlError(error, 'Nitro Chamber control action failed');
       const failure: ControlErrorDetails & { error: string } = { error: controlError.message };
       if (controlError.partial === true) {
         failure.partial = true;

@@ -104,8 +104,8 @@ export const createBrowserControlBroker = ({
       });
       if (!listenerCount) {
         return Promise.reject(new BrowserControlError(
-          'No OpenChamber client connected here can control a page. Reading and '
-          + 'interacting with a page works when OpenChamber runs as its desktop '
+          'No Nitro Chamber client connected here can control a page. Reading and '
+          + 'interacting with a page works when Nitro Chamber runs as its desktop '
           + 'application; a web browser tab can display a page but cannot be '
           + 'driven. Nothing was changed. Mention this to the user only if it '
           + 'affects what they asked for.',

@@ -94,10 +94,10 @@ export function exchangedLoginOf(login: ExchangeLogin, answer: z.infer<typeof to
   return { ...value, metadata: accountID ? { accountID } : login.metadata };
 }
 
-export function createLoginExchange({ fetch = globalThis.fetch, now = Date.now, userAgent = 'OpenChamber' }: LoginExchangeOptions = {}): Exchange {
+export function createLoginExchange({ fetch = globalThis.fetch, now = Date.now, userAgent = 'Nitro Chamber' }: LoginExchangeOptions = {}): Exchange {
   return async (login: ExchangeLogin) => {
     const request = exchangeRequestOf(login);
-    if (!request) throw new Error(`The ${login.methodID} login cannot be renewed by OpenChamber`);
+    if (!request) throw new Error(`The ${login.methodID} login cannot be renewed by Nitro Chamber`);
     const response = await fetch(request.url, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': userAgent, accept: 'application/json' },

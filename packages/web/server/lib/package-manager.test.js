@@ -298,9 +298,9 @@ describe('checkForUpdates', () => {
         ok: true,
         json: async () => ({
           assets: [
-            { name: 'OpenChamber-2.5.4-canary.20261030.4-29857000-android.apk', browser_download_url: 'https://downloads.example/old.apk' },
-            { name: 'OpenChamber-2.5.4-canary.20261031.5-29858440-android.apk', browser_download_url: 'https://downloads.example/new.apk' },
-            { name: 'OpenChamber-2.5.4-canary.20261031.5-29858440-android.aab', browser_download_url: 'https://downloads.example/new.aab' },
+            { name: 'Nitro Chamber-2.5.4-canary.20261030.4-29857000-android.apk', browser_download_url: 'https://downloads.example/old.apk' },
+            { name: 'Nitro Chamber-2.5.4-canary.20261031.5-29858440-android.apk', browser_download_url: 'https://downloads.example/new.apk' },
+            { name: 'Nitro Chamber-2.5.4-canary.20261031.5-29858440-android.aab', browser_download_url: 'https://downloads.example/new.aab' },
           ],
         }),
       });
@@ -344,17 +344,17 @@ describe('checkForUpdates', () => {
       .when('api.github.com/repos/openchamber/openchamber/releases/tags/canary', {
         ok: true,
         json: async () => ({
-          assets: [{ name: 'OpenChamber-2.5.4-canary.20261031.5-29858440-android.apk', browser_download_url: 'https://downloads.example/new.apk' }],
+          assets: [{ name: 'Nitro Chamber-2.5.4-canary.20261031.5-29858440-android.apk', browser_download_url: 'https://downloads.example/new.apk' }],
         }),
       })
-      .when('downloads.openchamber.dev/desktop/canary/OpenChamber-2.5.4-canary.20261031.5-29858440-android.apk', { ok: true });
+      .when('downloads.openchamber.dev/desktop/canary/Nitro Chamber-2.5.4-canary.20261031.5-29858440-android.apk', { ok: true });
 
     const result = await checkForUpdates({
       appType: 'mobile-capacitor',
       platform: 'android',
       currentVersion: '2.5.4-canary.20261030.4',
     });
-    expect(result.downloadUrl).toBe('https://downloads.openchamber.dev/desktop/canary/OpenChamber-2.5.4-canary.20261031.5-29858440-android.apk');
+    expect(result.downloadUrl).toBe('https://downloads.openchamber.dev/desktop/canary/Nitro Chamber-2.5.4-canary.20261031.5-29858440-android.apk');
   });
 
   it('reports an unreadable canary pre-release as an error for a Canary Android app', async () => {

@@ -184,7 +184,7 @@ export function createSpacesHost({
   loginWindowOf = undefined,
   hostProviders = null,
   readHostCatalog = readOpenCodeCatalog,
-  userAgent = 'OpenChamber',
+  userAgent = 'Nitro Chamber',
   runCommand = runCommandProcess,
   openCommandStream = openCommandStreamProcess,
   place = null,

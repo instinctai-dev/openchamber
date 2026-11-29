@@ -299,7 +299,7 @@ const toPublicWatch = (watch: Watch): PublicPrWatch => ({
 const PR_WAIT_SOURCE = 'pr';
 const PR_WAIT = {
   source: PR_WAIT_SOURCE,
-  extension: 'OpenChamber',
+  extension: 'Nitro Chamber',
   title: 'Pull request',
   description: 'Wakes the session when a check fails or every check passes, someone comments or reviews, the branch conflicts or falls behind, GitHub removes it from the merge queue, or it is merged or closed. Each pull request is its own wait; starting one again starts it over',
   params: { url: { type: 'string', description: 'Address of a GitHub pull request or GitLab merge request', required: true } },
@@ -623,7 +623,7 @@ export function createPrWatchRuntime({
         issues: [],
       });
       if (result?.status === 'disconnected') {
-        throw httpError(`OpenChamber has no ${item.provider === 'gitlab' ? 'GitLab' : 'GitHub'} account connected for ${threadInstance(item)}, so it cannot follow this pull request`, 400);
+        throw httpError(`Nitro Chamber has no ${item.provider === 'gitlab' ? 'GitLab' : 'GitHub'} account connected for ${threadInstance(item)}, so it cannot follow this pull request`, 400);
       }
       if (result?.status === 'ok') {
         const summary = (result.pulls ?? []).find((pull: PullSummaryReference | null) => pull?.number === item.number);

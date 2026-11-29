@@ -7,7 +7,7 @@ import type { JsonValue } from '../shared/json-values.js';
 
 export const SCRIPT_SOURCE = 'script';
 export const SCRIPT_CODE_MAX = 8_000;
-const SCRIPT_AUTOMATION_NAME = 'OpenChamber script wait';
+const SCRIPT_AUTOMATION_NAME = 'Nitro Chamber script wait';
 export const scriptAutomationName = (owner: string) => `${SCRIPT_AUTOMATION_NAME} ${owner}`;
 const SCRIPT_MINIMUM_OPENCODE = '2.4.0';
 const MINUTES_MAX = 24 * 60;
@@ -17,7 +17,7 @@ const REASON_MAX = 500;
 
 export const SCRIPT = {
   source: SCRIPT_SOURCE,
-  extension: 'OpenChamber',
+  extension: 'Nitro Chamber',
   title: 'Script',
   description: [
     'Runs a Code Mode script every few minutes without a model and wakes the session when it says so.',
@@ -135,7 +135,7 @@ export const checkScriptAutomation = async (request: ScriptAutomationRequest, au
     throw error;
   }
   const automation = automationSchema.safeParse(answer);
-  if (!automation.success) throw new Error('OpenCode answered the script\'s automation with something OpenChamber could not read');
+  if (!automation.success) throw new Error('OpenCode answered the script\'s automation with something Nitro Chamber could not read');
   const { status, lastOutcome, lastOutput, state } = automation.data;
   if (state?.error !== undefined) return { kind: 'ended', reason: failedReason(state.error) };
   if (lastOutcome === 'failed') return { kind: 'ended', reason: failedReason(lastOutput) };
@@ -154,6 +154,6 @@ export const removeScriptAutomation = async (request: ScriptAutomationRequest, a
 
 export const listScriptAutomations = async (request: ScriptAutomationRequest, owner: string) => {
   const listed = listedSchema.safeParse(await request('/api/experimental/automation', { method: 'GET' }));
-  if (!listed.success) throw new Error('OpenCode listed its automations in a shape OpenChamber could not read');
+  if (!listed.success) throw new Error('OpenCode listed its automations in a shape Nitro Chamber could not read');
   return listed.data.filter((automation) => automation.name === scriptAutomationName(owner));
 };

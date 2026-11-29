@@ -33,11 +33,11 @@ const hasErrorDetails = (value: unknown): value is { code?: unknown; message?: u
 const WINDOWS_PROGRAM_DATA = 'C:\\ProgramData';
 
 export const policyFilePaths = ({ platform = process.platform, env = process.env }: Pick<EnterprisePolicyOptions, 'platform' | 'env'> = {}) => {
-  if (platform === 'darwin') return ['/Library/Application Support/OpenChamber/policy.json'];
+  if (platform === 'darwin') return ['/Library/Application Support/Nitro Chamber/policy.json'];
   if (platform === 'win32') {
-    const fixed = path.win32.join(WINDOWS_PROGRAM_DATA, 'OpenChamber', 'policy.json');
+    const fixed = path.win32.join(WINDOWS_PROGRAM_DATA, 'Nitro Chamber', 'policy.json');
     const programData = (env.ProgramData ?? '').trim();
-    const fromEnv = programData ? path.win32.join(programData, 'OpenChamber', 'policy.json') : null;
+    const fromEnv = programData ? path.win32.join(programData, 'Nitro Chamber', 'policy.json') : null;
     return fromEnv && fromEnv.toLowerCase() !== fixed.toLowerCase() ? [fixed, fromEnv] : [fixed];
   }
   return ['/etc/openchamber/policy.json'];
@@ -208,7 +208,7 @@ export const isNetworkAccessBlocked = (options?: EnterprisePolicyOptions) => {
   return policy.enterpriseMode && !policy.allowNetworkAccess;
 };
 
-export const NETWORK_ACCESS_BLOCKED_ERROR = 'Enterprise mode keeps OpenChamber on this machine: it does not listen on a network address. '
+export const NETWORK_ACCESS_BLOCKED_ERROR = 'Enterprise mode keeps Nitro Chamber on this machine: it does not listen on a network address. '
   + 'An administrator can allow it with "allowNetworkAccess": true in the policy file, or OPENCHAMBER_ALLOW_NETWORK_ACCESS=1 where the environment turns enterprise mode on.';
 
 export const publicEnterprisePolicy = (options?: EnterprisePolicyOptions): PublicEnterprisePolicy => {
@@ -264,4 +264,4 @@ export const isCredentialListRequest = (method: string, requestPath: string) => 
   return segments.length === 2 && segments[0]?.toLowerCase() === 'api' && segments[1]?.toLowerCase() === 'credential';
 };
 
-export const CREDENTIAL_LIST_ERROR = 'OpenChamber does not hand stored provider keys to clients.';
+export const CREDENTIAL_LIST_ERROR = 'Nitro Chamber does not hand stored provider keys to clients.';

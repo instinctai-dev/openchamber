@@ -165,7 +165,7 @@ const exemptCallbackFromProxy = (endpoint) => {
 }
 
 const resolveConnection = () => {
-  // Managed OpenCode instances started by OpenChamber already receive dedicated
+  // Managed OpenCode instances started by Nitro Chamber already receive dedicated
   // managed plugins and OPENCHAMBER_AGENT_TOOL_URL; stay dormant there so both
   // never register duplicate tools or hooks.
   if (process.env.OPENCHAMBER_AGENT_TOOL_URL) return null
@@ -346,7 +346,7 @@ ${createSessionTitleSetupCode({ isActiveExpr: 'Boolean(resolveConnection())' })}
       if (typeof watcher.unref === "function") watcher.unref()
     } catch {}
 
-    // Catch hard-killed OpenChamber processes that could not unlink the bridge file.
+    // Catch hard-killed Nitro Chamber processes that could not unlink the bridge file.
     const livenessTimer = setInterval(() => {
       if (lastActive) void syncState()
     }, 5000)
@@ -651,7 +651,7 @@ export const registerExternalPluginBridgeRoutes = (
     try {
       const bridge = getBridge();
       if (!bridge) {
-        return res.status(503).json({ error: 'unavailable', message: 'OpenChamber plugin bridge is not ready.' });
+        return res.status(503).json({ error: 'unavailable', message: 'Nitro Chamber plugin bridge is not ready.' });
       }
       const delivery = getDelivery();
       if (delivery !== 'none' && delivery !== 'restart') {
@@ -673,7 +673,7 @@ export const registerExternalPluginBridgeRoutes = (
         pluginPath: bridge.pluginDirectory,
       });
     } catch (error) {
-      console.error('Failed to add OpenChamber plugin to global OpenCode config:', error);
+      console.error('Failed to add Nitro Chamber plugin to global OpenCode config:', error);
       return res.status(500).json({
         error: 'write-failed',
         message: (isRecord(error) && isString(error.message) ? error.message : undefined) ?? 'Failed to write the OpenCode config.',
@@ -685,7 +685,7 @@ export const registerExternalPluginBridgeRoutes = (
     try {
       const bridge = getBridge();
       if (!bridge) {
-        return res.status(503).json({ error: 'unavailable', message: 'OpenChamber plugin bridge is not ready.' });
+        return res.status(503).json({ error: 'unavailable', message: 'Nitro Chamber plugin bridge is not ready.' });
       }
       let result;
       try {
@@ -700,7 +700,7 @@ export const registerExternalPluginBridgeRoutes = (
         removed: result.removed,
       });
     } catch (error) {
-      console.error('Failed to remove OpenChamber plugin from global OpenCode config:', error);
+      console.error('Failed to remove Nitro Chamber plugin from global OpenCode config:', error);
       return res.status(500).json({
         error: 'write-failed',
         message: (isRecord(error) && isString(error.message) ? error.message : undefined) ?? 'Failed to write the OpenCode config.',

@@ -86,7 +86,7 @@ describe('shellMessagePage', () => {
     expect(parts[3].state.metadata[CONTENT_SHELL_METADATA_KEY].envelope).toEqual({ ok: false, action: 'workflow.run' });
   });
 
-  test('keeps which action an OpenChamber envelope answers and whether it succeeded', () => {
+  test('keeps which action an Nitro Chamber envelope answers and whether it succeeded', () => {
     const envelope = (ok) => JSON.stringify({ schemaVersion: 1, ok, action: 'memory.save', data: { memory: { title: 'Uses bun' } } });
     const marker = (name, text) => shellMessagePage(page([tool(name, completed({ content: [{ type: 'text', text }], metadata: {} }))]), new Set())
       .data[0].content[0].state.metadata[CONTENT_SHELL_METADATA_KEY];

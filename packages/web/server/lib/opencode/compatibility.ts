@@ -70,7 +70,7 @@ export class UnsupportedOpenCodeVersionError extends Error {
   version: string;
 
   constructor(version: string) {
-    super(`OpenCode ${version} is installed. OpenChamber requires OpenCode ${MINIMUM_OPENCODE_VERSION} or newer.`);
+    super(`OpenCode ${version} is installed. Nitro Chamber requires OpenCode ${MINIMUM_OPENCODE_VERSION} or newer.`);
     this.name = 'UnsupportedOpenCodeVersionError';
     this.version = version;
   }

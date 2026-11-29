@@ -26,19 +26,19 @@ export interface ToolMetadata {
 }
 
 const OPENCHAMBER_TOOL_NAMES: [string, string][] = [
-  ['openchamber', 'OpenChamber'],
-  ['openchamber_schedule', 'OpenChamber Schedule'],
-  ['openchamber_web', 'OpenChamber Web'],
-  ['openchamber_memory', 'OpenChamber Memory'],
-  ['openchamber_knowledge', 'OpenChamber Knowledge'],
-  ['openchamber_notify', 'OpenChamber Notify'],
-  ['openchamber_usage', 'OpenChamber Usage'],
-  ['openchamber_render', 'OpenChamber Render'],
-  ['openchamber_image', 'OpenChamber Image'],
-  ['openchamber_secret', 'OpenChamber Secret'],
-  ['openchamber_workflow', 'OpenChamber Workflow'],
-  ['openchamber_terminal', 'OpenChamber Terminal'],
-  ['openchamber_actions', 'OpenChamber Project Actions'],
+  ['openchamber', 'Nitro Chamber'],
+  ['openchamber_schedule', 'Nitro Chamber Schedule'],
+  ['openchamber_web', 'Nitro Chamber Web'],
+  ['openchamber_memory', 'Nitro Chamber Memory'],
+  ['openchamber_knowledge', 'Nitro Chamber Knowledge'],
+  ['openchamber_notify', 'Nitro Chamber Notify'],
+  ['openchamber_usage', 'Nitro Chamber Usage'],
+  ['openchamber_render', 'Nitro Chamber Render'],
+  ['openchamber_image', 'Nitro Chamber Image'],
+  ['openchamber_secret', 'Nitro Chamber Secret'],
+  ['openchamber_workflow', 'Nitro Chamber Workflow'],
+  ['openchamber_terminal', 'Nitro Chamber Terminal'],
+  ['openchamber_actions', 'Nitro Chamber Project Actions'],
 ];
 
 const TOOL_METADATA: Record<string, ToolMetadata> = {

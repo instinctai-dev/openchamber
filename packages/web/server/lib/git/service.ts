@@ -1190,7 +1190,7 @@ const formatWorktreePopulateError = <Message>(message: Message) => {
   return [
     text,
     'The worktree checkout path exceeds this system\'s path-length limit.',
-    'OpenChamber enables Git `core.longpaths` for worktree population; if this still fails on Windows, enable OS long paths (LongPathsEnabled) or open the repository from a shorter absolute path.',
+    'Nitro Chamber enables Git `core.longpaths` for worktree population; if this still fails on Windows, enable OS long paths (LongPathsEnabled) or open the repository from a shorter absolute path.',
   ].join('\n');
 };
 
@@ -3850,7 +3850,7 @@ export async function stashPush(directory: string, options: { message?: unknown;
   const { git } = await createRepositoryGitContext(directory);
   const message = isPrimitiveString(options.message) && options.message.trim()
     ? options.message.trim()
-    : `OpenChamber stash ${new Date().toISOString()}`;
+    : `Nitro Chamber stash ${new Date().toISOString()}`;
   const paths = Array.isArray(options.paths) ? options.paths : [];
   const output = await git.raw(paths.length > 0
     ? ['--literal-pathspecs', 'stash', 'push', '--include-untracked', '-m', message, '--', ...paths]
@@ -6098,9 +6098,9 @@ const assertRunSnapshotRef = <Ref>(ref: Ref) => {
 };
 
 const SNAPSHOT_IDENTITY_ENV = {
-  GIT_AUTHOR_NAME: 'OpenChamber',
+  GIT_AUTHOR_NAME: 'Nitro Chamber',
   GIT_AUTHOR_EMAIL: 'snapshot@openchamber.local',
-  GIT_COMMITTER_NAME: 'OpenChamber',
+  GIT_COMMITTER_NAME: 'Nitro Chamber',
   GIT_COMMITTER_EMAIL: 'snapshot@openchamber.local',
 };
 
@@ -6140,11 +6140,11 @@ export async function snapshotWorktree(directory: string, input: { ref?: unknown
     throw new Error('Worktree directory is required');
   }
   const ref = assertRunSnapshotRef(input?.ref);
-  return writeWorktreeSnapshot(worktreeDirectory, { ref, message: 'OpenChamber run snapshot' });
+  return writeWorktreeSnapshot(worktreeDirectory, { ref, message: 'Nitro Chamber run snapshot' });
 }
 
 const WORKTREE_ARCHIVE_REF_PREFIX = 'refs/openchamber/archive/';
-const WORKTREE_ARCHIVE_SUBJECT = 'OpenChamber worktree archive';
+const WORKTREE_ARCHIVE_SUBJECT = 'Nitro Chamber worktree archive';
 const WORKTREE_ARCHIVE_ID_PATTERN = /^[A-Za-z0-9_-]{1,80}$/;
 
 const worktreeArchiveIdSchema = z.string().trim().regex(WORKTREE_ARCHIVE_ID_PATTERN);

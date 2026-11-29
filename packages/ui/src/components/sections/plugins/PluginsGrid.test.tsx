@@ -152,7 +152,7 @@ test('a declared local file keeps its editor and file delete action', async () =
   expect(deleted).toEqual([{ kind: 'file', id: 'memory-file', label: 'memory.ts' }]);
 });
 
-test('switches follow OpenChamber state, not a deny in the OpenCode config', async () => {
+test('switches follow Nitro Chamber state, not a deny in the OpenCode config', async () => {
   useProjectsStore.setState({ projects: [{ id: 'project', path: '/project' }], activeProjectId: 'project' });
   await act(async () => {
     usePluginsStore.setState({
@@ -252,7 +252,7 @@ test('an allow that beats the denial never reads as off, and the reason opens on
   policySpy.mockRestore();
 });
 
-test('OpenChamber\'s own old denial never reads as a rule, and the policy re-read settles it', async () => {
+test('Nitro Chamber\'s own old denial never reads as a rule, and the policy re-read settles it', async () => {
   useProjectsStore.setState({ projects: [{ id: 'project', path: '/project' }], activeProjectId: 'project' });
   let policies: Array<{ resource: string; effect: 'allow' | 'deny'; path: string | null }> = [
     { resource: 'plugin:file-layer', effect: 'deny', path: '/data/opencode.managed.json' },

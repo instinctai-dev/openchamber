@@ -83,8 +83,8 @@ const buildWindowsUpdateScript = ({ logPreamble, updateCmd, restartCmd }: { logP
   'ping -n 3 127.0.0.1 >nul',
   `call ${updateCmd.replace(/%/g, '%%')}`,
   'if %ERRORLEVEL% EQU 0 (',
-  '  echo Update successful, restarting OpenChamber...',
-  `  ${restartCmd ? restartCmd.replace(/%/g, '%%') : 'echo Service manager will restart OpenChamber.'}`,
+  '  echo Update successful, restarting Nitro Chamber...',
+  `  ${restartCmd ? restartCmd.replace(/%/g, '%%') : 'echo Service manager will restart Nitro Chamber.'}`,
   ') else (',
   '  echo Update failed',
   ')',
@@ -234,7 +234,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
     const version = String(req.query.version ?? '');
     const since = req.query.since === undefined ? undefined : String(req.query.since);
     if (!isVersion(version) || (since !== undefined && !isVersion(since))) {
-      return res.status(400).json({ error: 'version and since must be OpenChamber versions' });
+      return res.status(400).json({ error: 'version and since must be Nitro Chamber versions' });
     }
     const { compareVersions } = await import('../version-order.js');
     const releases = await fetchReleaseNotes(version, since, compareVersions);
@@ -262,7 +262,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
         if (updateInfo.installBlocked === 'desktop-host') {
           return res.status(409).json({
             code: 'DESKTOP_UPDATE_LOCAL_ONLY',
-            error: 'Update OpenChamber on the computer it runs on.',
+            error: 'Update Nitro Chamber on the computer it runs on.',
           });
         }
 
@@ -304,7 +304,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
       if (openCodeShortfall) {
         return res.status(409).json({
           code: 'OPENCODE_TOO_OLD',
-          error: `OpenChamber ${updateInfo.version} needs OpenCode ${openCodeShortfall.requiredOpenCodeVersion}. This server has ${openCodeShortfall.openCodeVersion}. Update OpenCode first.`,
+          error: `Nitro Chamber ${updateInfo.version} needs OpenCode ${openCodeShortfall.requiredOpenCodeVersion}. This server has ${openCodeShortfall.openCodeVersion}. Update OpenCode first.`,
           ...openCodeShortfall,
         });
       }
@@ -364,7 +364,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
           if (!startedByUserManager && !serverRunsAsRoot) {
             return res.status(409).json({
               code: 'SYSTEM_UNIT_UPDATE_MANUAL',
-              error: `OpenChamber runs as a system service (${systemdServiceUnit}) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart ${systemdServiceUnit}.`,
+              error: `Nitro Chamber runs as a system service (${systemdServiceUnit}) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart ${systemdServiceUnit}.`,
             });
           }
           const userManagerFlags = startedByUserManager ? ['--user'] : [];
@@ -402,7 +402,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
 
           return res.json({
             success: true,
-            message: 'Update queued; OpenChamber will restart after installation completes',
+            message: 'Update queued; Nitro Chamber will restart after installation completes',
             version: updateInfo.version,
             packageManager: pm,
             autoRestart: true,
@@ -456,7 +456,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
       const updateLogPath = path.join(openchamberDataDir, 'update-install.log');
       const logPreamble = [
         '',
-        `=== OpenChamber update ${new Date().toISOString()} ===`,
+        `=== Nitro Chamber update ${new Date().toISOString()} ===`,
         `currentVersion=${updateInfo.currentVersion || 'unknown'}`,
         `targetVersion=${updateInfo.version || 'unknown'}`,
         `packageManager=${pm}`,
@@ -507,8 +507,8 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
             sleep 2
             ${updateCmd}
             if [ $? -eq 0 ]; then
-              echo "Update successful, restarting OpenChamber..."
-              ${restartCmd || 'echo "Service manager will restart OpenChamber."'}
+              echo "Update successful, restarting Nitro Chamber..."
+              ${restartCmd || 'echo "Service manager will restart Nitro Chamber."'}
             else
               echo "Update failed"
               exit 1

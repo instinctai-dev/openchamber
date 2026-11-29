@@ -136,7 +136,7 @@ describe('VoiceSettings endpoint paths', () => {
   });
 
   test('shows the saved transcription prompt only for a server provider, and search finds it there', async () => {
-    const prompt = 'Español e inglés.\nTérminos: OpenChamber, Kubernetes';
+    const prompt = 'Español e inglés.\nTérminos: Nitro Chamber, Kubernetes';
     useConfigStore.setState({ dictationEnabled: true, sttProvider: 'openai-compatible' });
     setTranscriptionPrompt(prompt);
     const results = () => buildSettingsSearchResults({

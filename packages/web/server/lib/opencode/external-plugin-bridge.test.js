@@ -284,7 +284,7 @@ describe('external-plugin-bridge', () => {
     }
   });
 
-  it('proves to the OpenChamber holding its token, and only to it, that it is loaded in a location', async () => {
+  it('proves to the Nitro Chamber holding its token, and only to it, that it is loaded in a location', async () => {
     const dataDir = await createTempDir('oc-ext-proof-');
     const runtime = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -454,7 +454,7 @@ describe('external-plugin-bridge', () => {
     await expect(fs.stat(path.join(dataDir, EXTERNAL_BRIDGE_FILE_NAME))).rejects.toThrow();
   });
 
-  it('refuses to overwrite a bridge owned by another live OpenChamber process', async () => {
+  it('refuses to overwrite a bridge owned by another live Nitro Chamber process', async () => {
     const dataDir = await createTempDir('oc-ext-two-instances-');
     const first = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -577,7 +577,7 @@ describe('external-plugin-bridge', () => {
       isExternalLocal: () => true,
       collectSkillsAndCommands: async () => ({
         skills: collected,
-        commands: [{ name: 'new-extension', description: 'Build an OpenChamber extension', template: 'Build: $ARGUMENTS' }],
+        commands: [{ name: 'new-extension', description: 'Build an Nitro Chamber extension', template: 'Build: $ARGUMENTS' }],
       }),
     });
 

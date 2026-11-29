@@ -18,7 +18,7 @@ const createApp = (execute, answerPage = vi.fn()) => {
   return app;
 };
 
-describe('OpenChamber control route', () => {
+describe('Nitro Chamber control route', () => {
   it('is a thin adapter over the control service', async () => {
     const execute = vi.fn(async () => ({ projects: [] }));
     const response = await request(createApp(execute))

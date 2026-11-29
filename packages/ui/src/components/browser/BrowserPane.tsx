@@ -361,7 +361,7 @@ const WebviewBrowser: React.FC<BrowserPaneProps> = ({ initialUrl, directory: tab
       const message = (error instanceof Error ? error.message : String(error))
         .replace(/^Error invoking remote method '[^']*': (?:Error: )?/, '');
       if (message.includes('Unknown desktop command')) {
-        throw new Error('This OpenChamber desktop app is older than its server and cannot run this browser action. Update the desktop app.');
+        throw new Error('This Nitro Chamber desktop app is older than its server and cannot run this browser action. Update the desktop app.');
       }
       throw new Error(message);
     }
@@ -523,7 +523,7 @@ const WebviewBrowser: React.FC<BrowserPaneProps> = ({ initialUrl, directory: tab
       const restoreStage = revealStage(stageRef.current, 'capture');
       try {
         if (!await waitForTwoFrames()) {
-          throw new Error('The OpenChamber window is not being drawn (minimized, on a workspace or tab that is not shown, or the screen is locked or off), so nothing can be captured. browser.snapshot still reads the page.');
+          throw new Error('The Nitro Chamber window is not being drawn (minimized, on a workspace or tab that is not shown, or the screen is locked or off), so nothing can be captured. browser.snapshot still reads the page.');
         }
         if (await waitForIdle()) await waitForQuiet(webview, CAPTURE_QUIET_MAX_MS);
         const capture = await annotationHost.capturePage();

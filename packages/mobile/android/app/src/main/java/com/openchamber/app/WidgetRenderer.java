@@ -34,7 +34,7 @@ final class WidgetRenderer {
     static final String PREFS = "oc_sdk_widgets";
     private static final int MAX_SESSIONS = 10;
 
-    /** Theme colors with the default OpenChamber theme as fallback. */
+    /** Theme colors with the default Nitro Chamber theme as fallback. */
     static final class Palette {
         final boolean light;
         final int background;

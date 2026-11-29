@@ -54,7 +54,7 @@ const openGuestSurfaceOnPhone = (mode: ContextPanelMode): GuestOpenSurfaceResult
 };
 
 export const openGuestSurface = ({ mode, directory, supported }: OpenGuestSurfaceOptions): GuestOpenSurfaceResult => {
-  if (!supported) return { ok: false, code: 'UNSUPPORTED', message: 'This OpenChamber surface has no side panel.' };
+  if (!supported) return { ok: false, code: 'UNSUPPORTED', message: 'This Nitro Chamber surface has no side panel.' };
   if (isMobileSurfaceRuntime()) return openGuestSurfaceOnPhone(mode);
   if (mode === 'workflows' && !selectWorkflowsShown(useUIStore.getState())) {
     return { ok: false, code: 'UNSUPPORTED', message: 'That surface cannot open here.' };

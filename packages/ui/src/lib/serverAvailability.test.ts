@@ -22,13 +22,13 @@ describe('the server-unavailable screen', () => {
     await checkServerAvailability();
   });
 
-  test('says OpenChamber does not answer when its own health request fails', async () => {
+  test('says Nitro Chamber does not answer when its own health request fails', async () => {
     answer(async () => { throw new TypeError('Failed to fetch'); });
     await checkServerAvailability();
     expect(useServerAvailabilityStore.getState().unavailable).toBe('server');
   });
 
-  test('says OpenCode does not answer when OpenChamber reports it stopped', async () => {
+  test('says OpenCode does not answer when Nitro Chamber reports it stopped', async () => {
     answer(async () => health({ openCodeRunning: false, isOpenCodeReady: false, lastOpenCodeError: 'exited before serving (code 1)' }));
     await checkServerAvailability();
     expect(useServerAvailabilityStore.getState().unavailable).toBe('opencode');

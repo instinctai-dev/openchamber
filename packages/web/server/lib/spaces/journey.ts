@@ -118,7 +118,7 @@ interface CreationRefusals {
 }
 const CREATE_REFUSALS: CreationRefusals = {
   placeId: ['place_not_found', 'A space is made on one of the configured places.'],
-  projectDirectory: ['project_not_registered', 'A space is made for a project this OpenChamber knows. Add the project first, then create the space.'],
+  projectDirectory: ['project_not_registered', 'A space is made for a project this Nitro Chamber knows. Add the project first, then create the space.'],
   name: ['invalid_space_name', 'A space needs a name.'],
   start: ['invalid_snapshot_mode', 'A space starts from a clean commit or with the uncommitted changes.'],
   network: ['invalid_network', 'The network of a space is allowlist or open, with a list of domain names for the allowlist.'],
@@ -686,7 +686,7 @@ export function createSpaceJourney<HostSecret, ArchivedChats>({
         stoppedIdle: space.stoppedIdle === true,
         step: codeNeverArrived ? 'failed' : null,
         failure: codeNeverArrived
-          ? { code: 'space_code_never_arrived', message: 'OpenChamber closed before the code arrived. Delete the space and create it again.', details: null }
+          ? { code: 'space_code_never_arrived', message: 'Nitro Chamber closed before the code arrived. Delete the space and create it again.', details: null }
           : space.state === 'unreachable' ? placeFailureOf(space.placeId) : null,
         network: record?.network ?? null,
         history: record?.history ?? 'unknown',
@@ -802,7 +802,7 @@ export function createSpaceJourney<HostSecret, ArchivedChats>({
       ({ grant, window } = await modelGrants.modelGrantOf(asked, current.record.repository));
     } else if (asked.kind === 'login') {
       login = await readHostLogin(asked.provider);
-      if (!login) throw new SpaceError('login_not_found', `OpenChamber is not signed in to ${asked.provider} on this computer. Sign in first, or give a key instead.`);
+      if (!login) throw new SpaceError('login_not_found', `Nitro Chamber is not signed in to ${asked.provider} on this computer. Sign in first, or give a key instead.`);
       window = loginWindowOf(asked.provider, login);
       if (!window) throw new SpaceError('login_not_supported', `The ${asked.provider} login on this computer was made in a way the network filter does not know (${login.methodID}).`);
       if (loginEnded(asked.provider, login, now().getTime())) throw new SpaceError('login_expired', `The ${asked.provider} login on this computer has run out and could not be renewed. Sign in to ${asked.provider} again, then grant.`);

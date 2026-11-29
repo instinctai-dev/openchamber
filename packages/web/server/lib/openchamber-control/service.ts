@@ -244,11 +244,11 @@ export const createOpenChamberControlService = (dependencies: ControlDependencie
 
   const wait = (duration: number, signal?: AbortSignal) => {
     if (!signal) return sleep(duration);
-    if (signal.aborted) return Promise.reject(new OpenChamberControlError('OpenChamber action was cancelled', 499));
+    if (signal.aborted) return Promise.reject(new OpenChamberControlError('Nitro Chamber action was cancelled', 499));
     return new Promise<void>((resolve, reject) => {
       const onAbort = () => {
         signal.removeEventListener('abort', onAbort);
-        reject(new OpenChamberControlError('OpenChamber action was cancelled', 499));
+        reject(new OpenChamberControlError('Nitro Chamber action was cancelled', 499));
       };
       signal.addEventListener('abort', onAbort, { once: true });
       sleep(duration).then(() => {
@@ -264,7 +264,7 @@ export const createOpenChamberControlService = (dependencies: ControlDependencie
   const getClient = async (directory: string | null = ''): Promise<ControlClient> => {
     if (directory && isOpenCodeDirectoryTrusted && !(await isOpenCodeDirectoryTrusted(directory))) {
       throw new OpenChamberControlError(
-        `OpenCode is paused for ${directory}: its configuration runs plugins or commands the user has not trusted. Ask the user to open the folder in OpenChamber and trust it.`,
+        `OpenCode is paused for ${directory}: its configuration runs plugins or commands the user has not trusted. Ask the user to open the folder in Nitro Chamber and trust it.`,
         403,
       );
     }
@@ -531,7 +531,7 @@ export const createOpenChamberControlService = (dependencies: ControlDependencie
     const deadline = now() + timeoutMs;
     let observedActivity = false;
     while (true) {
-      if (signal?.aborted) throw new OpenChamberControlError('OpenChamber action was cancelled', 499);
+      if (signal?.aborted) throw new OpenChamberControlError('Nitro Chamber action was cancelled', 499);
       const status = await sessionStatus(client, sessionID);
       if (status.type === 'waiting') return status;
       if (status.type === 'busy') {
@@ -1001,7 +1001,7 @@ export const createOpenChamberControlService = (dependencies: ControlDependencie
   const execute = async (action: string, input: ControlInput = {}, contextDirectory?: ControlInput['directory'], options: ControlOptions = {}) => {
     try {
       if (!CONTROL_ACTIONS.has(action)) {
-        throw new OpenChamberControlError(`Unsupported OpenChamber action: ${action || 'missing'}`, 400);
+        throw new OpenChamberControlError(`Unsupported Nitro Chamber action: ${action || 'missing'}`, 400);
       }
       if (OPENCHAMBER_KNOWLEDGE_ACTIONS.includes(action)) {
         return await knowledgeActions.execute(action, input, contextDirectory, options.contextSessionId);
@@ -1251,9 +1251,9 @@ export const createOpenChamberControlService = (dependencies: ControlDependencie
           return { sessionId: sessionID, directory, role, sessionStatus: currentStatus, messages: await sessionMessages(client, sessionID, role, limit) } satisfies SessionMessagesResult;
         }
       }
-      throw new OpenChamberControlError(`Unsupported OpenChamber action: ${action || 'missing'}`, 400);
+      throw new OpenChamberControlError(`Unsupported Nitro Chamber action: ${action || 'missing'}`, 400);
     } catch (error) {
-      throw asControlError(error, `Failed to execute ${action || 'OpenChamber action'}`);
+      throw asControlError(error, `Failed to execute ${action || 'Nitro Chamber action'}`);
     }
   };
 

@@ -113,7 +113,7 @@ describe('ready notification on v2 step events', () => {
     expect(emitDesktopNotification).not.toHaveBeenCalled();
   });
 
-  it('stays quiet while a goal from OpenChamber\'s own metadata is active', async () => {
+  it('stays quiet while a goal from Nitro Chamber\'s own metadata is active', async () => {
     const { runtime, emitDesktopNotification } = makeRuntime({
       metadata: { openchamber: { goal: { id: 'g', status: 'active', objective: 'x' } } },
     });

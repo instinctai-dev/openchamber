@@ -134,7 +134,7 @@ describe('issue 2710: daily scheduled task double execution at the configured ti
       const { pathname } = new URL(input);
       if (operation === 'command' && pathname === '/api/command') return jsonResponse({ data: [{ name: 'review' }] });
       if (init?.method === 'POST' && pathname.endsWith(`/${operation}`)) {
-        return new Response('<!doctype html><title>OpenChamber</title>', { status: 200, headers: { 'content-type': 'text/html' } });
+        return new Response('<!doctype html><title>Nitro Chamber</title>', { status: 200, headers: { 'content-type': 'text/html' } });
       }
       return upstream(input, init);
     });

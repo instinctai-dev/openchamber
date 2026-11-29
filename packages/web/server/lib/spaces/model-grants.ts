@@ -65,8 +65,8 @@ export function createModelGrants<HostSecret>({ hostCatalog, readHostSecret }: {
     const source: SecretSource = asked.secret.kind === 'typed' ? { kind: 'typed' } : asked.secret.kind === 'stored' ? { kind: 'stored', integration: definition?.integration ?? asked.provider } : { kind: 'env', name: asked.secret.name };
     const secret = asked.secret.kind === 'typed' ? asked.secret.value : await secretOf(source);
     if (!isSecretString(secret) || secret === '') {
-      if (source.kind === 'stored') throw new SpaceError('stored_key_missing', `OpenChamber has no key saved for ${asked.provider}. Add one in Settings, Providers, or give a key another way.`);
-      throw new SpaceError('secret_source_missing', `The environment variable ${'name' in asked.secret ? asked.secret.name : undefined} is not set for OpenChamber, so there is no key to give.`);
+      if (source.kind === 'stored') throw new SpaceError('stored_key_missing', `Nitro Chamber has no key saved for ${asked.provider}. Add one in Settings, Providers, or give a key another way.`);
+      throw new SpaceError('secret_source_missing', `The environment variable ${'name' in asked.secret ? asked.secret.name : undefined} is not set for Nitro Chamber, so there is no key to give.`);
     }
     const window: ModelGrantWindow = { upstream, header, secret };
     const headers = known ? null : headersOf(definition);

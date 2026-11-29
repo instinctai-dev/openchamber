@@ -1649,7 +1649,7 @@ describe('session goal runtime', () => {
     const upstream = globalThis.fetch;
     const fetchMock = vi.fn(async (input, init) => {
       if (new URL(input).pathname.endsWith('/prompt')) {
-        return new Response('<!doctype html><title>OpenChamber</title>', { status: 200, headers: { 'content-type': 'text/html' } });
+        return new Response('<!doctype html><title>Nitro Chamber</title>', { status: 200, headers: { 'content-type': 'text/html' } });
       }
       return upstream(input, init);
     });

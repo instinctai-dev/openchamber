@@ -451,7 +451,7 @@ function recordPluginSwitch(switchStore: PluginSwitchStore, resource: string, en
   if (!enabled) {
     const configsAhead = configsAheadOfManagedLayer(readConfigLayers(workingDirectory), workingDirectory);
     if (isPluginDenialOverridden(resource, configsAhead)) {
-      throw codedError('A rule in the OpenCode config allows this plugin, so OpenChamber cannot switch it off', 'SWITCH_OVERRIDDEN');
+      throw codedError('A rule in the OpenCode config allows this plugin, so Nitro Chamber cannot switch it off', 'SWITCH_OVERRIDDEN');
     }
   }
   return { enabled, resource, ...switchStore.set(resource, enabled) };
@@ -459,7 +459,7 @@ function recordPluginSwitch(switchStore: PluginSwitchStore, resource: string, en
 
 function setPluginEntryEnabled(id: string, enabled: boolean, workingDirectory?: string | null, switchStore?: PluginSwitchStore | null) {
   if (!switchStore) {
-    throw codedError('Plugin switches are only available for the OpenCode OpenChamber starts', 'SWITCH_UNAVAILABLE');
+    throw codedError('Plugin switches are only available for the OpenCode Nitro Chamber starts', 'SWITCH_UNAVAILABLE');
   }
   const target = getPluginTarget(id, workingDirectory);
   if (!target) {
@@ -497,7 +497,7 @@ function pluginPathTargetFromId(id: string, workingDirectory?: string | null) {
 
 function setPluginFileEnabled(id: string, enabled: boolean, workingDirectory?: string | null, switchStore?: PluginSwitchStore | null) {
   if (!switchStore) {
-    throw codedError('Plugin switches are only available for the OpenCode OpenChamber starts', 'SWITCH_UNAVAILABLE');
+    throw codedError('Plugin switches are only available for the OpenCode Nitro Chamber starts', 'SWITCH_UNAVAILABLE');
   }
   const target = pluginPathTargetFromId(id, workingDirectory);
   return recordPluginSwitch(switchStore, `plugin:${target.absolutePath}`, enabled, workingDirectory);

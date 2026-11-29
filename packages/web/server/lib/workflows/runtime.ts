@@ -198,7 +198,7 @@ export const createWorkflowRuntime = ({
   };
 
   const assertEnabled = async () => {
-    if (!await isEnabled()) throw new OpenChamberControlError('Workflows are turned off in OpenChamber settings', 403);
+    if (!await isEnabled()) throw new OpenChamberControlError('Workflows are turned off in Nitro Chamber settings', 403);
   };
 
   const requireRun = async (runId: WorkflowInput['runId'], parentSessionId?: string | null) => {
@@ -602,7 +602,7 @@ export const createWorkflowRuntime = ({
       logs: [],
     };
     if (approved) {
-      log(run, 'Started without approval: OpenChamber settings let agents start workflow runs', false);
+      log(run, 'Started without approval: Nitro Chamber settings let agents start workflow runs', false);
       await startInBackground(run);
     } else {
       await persist(run, { immediate: true });
@@ -613,7 +613,7 @@ export const createWorkflowRuntime = ({
       name: run.name,
       phases: run.phases,
       note: approved
-        ? 'The run started without waiting for approval: the user allows that in OpenChamber settings. They see it in the chat and can stop it. The report arrives here as a message when the run ends. Do not poll or wait for it: end your turn or carry on with other work.'
+        ? 'The run started without waiting for approval: the user allows that in Nitro Chamber settings. They see it in the chat and can stop it. The report arrives here as a message when the run ends. Do not poll or wait for it: end your turn or carry on with other work.'
         : 'The user sees the plan in the chat and approves or declines it. The report arrives here as a message when the run ends, or a note if they decline. Do not poll or wait for it: end your turn or carry on with other work.',
     };
   };
@@ -793,9 +793,9 @@ export const createWorkflowRuntime = ({
             }
           }
           for (const agent of run.agents) {
-            if (agent.state === 'running' || agent.state === 'queued') Object.assign(agent, { state: 'stopped', error: 'OpenChamber restarted' });
+            if (agent.state === 'running' || agent.state === 'queued') Object.assign(agent, { state: 'stopped', error: 'Nitro Chamber restarted' });
           }
-          await settleRun(run, 'stopped', { error: 'OpenChamber restarted while the workflow ran.', resume: false });
+          await settleRun(run, 'stopped', { error: 'Nitro Chamber restarted while the workflow ran.', resume: false });
         } catch (error) {
           console.warn(`[workflows] could not recover run ${run.id}; completion report withheld:`, (hasErrorMessage(error) ? error.message : undefined) ?? error);
           announce(run, { immediate: true });
@@ -807,7 +807,7 @@ export const createWorkflowRuntime = ({
 
   const shutdown = () => {
     for (const execution of active.values()) {
-      execution.stopReason ??= 'OpenChamber shut down while the workflow ran.';
+      execution.stopReason ??= 'Nitro Chamber shut down while the workflow ran.';
       execution.sandbox?.terminate();
     }
   };

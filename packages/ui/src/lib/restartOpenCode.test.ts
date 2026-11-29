@@ -67,7 +67,7 @@ describe('restartOpenCodeWithFeedback', () => {
     }
   });
 
-  test('keeps the external feedback for a server started outside OpenChamber', async () => {
+  test('keeps the external feedback for a server started outside Nitro Chamber', async () => {
     serve('external');
 
     expect(await restartOpenCodeWithFeedback((key) => key)).toBe(false);

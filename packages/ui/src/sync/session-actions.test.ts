@@ -1317,7 +1317,7 @@ describe("archiving a batch through the server", () => {
 
     const result = await archiveSessions(["session-a", "session-b"])
 
-    // Archive is OpenChamber's own route now, so a runtime that does not serve
+    // Archive is Nitro Chamber's own route now, so a runtime that does not serve
     // it cannot archive at all — the sessions stay put rather than vanishing
     // locally on an unconfirmed write.
     expect(result.archivedIds).toEqual([])

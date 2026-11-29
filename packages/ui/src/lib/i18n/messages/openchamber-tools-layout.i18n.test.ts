@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { LOCALES } from '../runtime';
 import { openchamberToolsLayoutI18n } from './openchamber-tools-layout.i18n';
 
-describe('OpenChamber Tools layout translations', () => {
+describe('Nitro Chamber Tools layout translations', () => {
   test('every locale has every key, filled in', () => {
     const englishKeys = Object.keys(openchamberToolsLayoutI18n.en).sort();
     for (const locale of LOCALES) {

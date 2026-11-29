@@ -59,7 +59,7 @@ const SSH_MESSAGES = [
   { pattern: /^The managed server on remote port \d{1,5} did not stop\b/, action: 'remote server stop failed' },
   { pattern: /^Not reusing the server on remote port \d{1,5}: it does not take this instance's UI password\b/, action: 'remote server authentication mismatch' },
   { pattern: /^Not reusing the server on remote port \d{1,5}: it runs in the foreground\b/, action: 'remote server left running' },
-  { pattern: /^Replacing the managed server on remote port \d{1,5}: it runs OpenChamber\b/, action: 'remote server version replaced' },
+  { pattern: /^Replacing the managed server on remote port \d{1,5}: it runs Nitro Chamber\b/, action: 'remote server version replaced' },
   { pattern: /^Replacing the managed server on remote port \d{1,5}: it is bound to\b/, action: 'remote server bind replaced' },
 ];
 

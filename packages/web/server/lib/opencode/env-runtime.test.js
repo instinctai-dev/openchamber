@@ -329,7 +329,7 @@ describe('OpenCode env runtime', () => {
     '/missing/OpenChamber.app/Contents/Resources/opencode-cli/opencode',
     'C:\\missing\\OpenChamber\\resources\\opencode-cli\\opencode.exe',
     '/missing/OpenChamber/resources/opencode-cli/',
-    '"/missing/OpenChamber Canary.app/Contents/Resources/opencode-cli/opencode"',
+    '"/missing/Nitro Chamber Canary.app/Contents/Resources/opencode-cli/opencode"',
   ])('treats a saved path to the CLI older desktop builds shipped as no setting: %s', async (retired) => {
     const { runtime, state } = createRuntime({ opencodeBinary: retired });
     await expect(runtime.applyOpencodeBinaryFromSettings({ strict: true })).resolves.toBeNull();

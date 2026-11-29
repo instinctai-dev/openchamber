@@ -88,7 +88,7 @@ describe('createDevServerWatchCommand', () => {
     ]);
   });
 
-  it('drops what an OpenChamber app put into the shell and keeps the user\'s own exports', () => {
+  it('drops what an Nitro Chamber app put into the shell and keeps the user\'s own exports', () => {
     const command = createDevServerWatchCommand({
       platform: 'linux',
       env: {

@@ -53,7 +53,7 @@ const describeCheckout = ({ directory, branch, placeholder = false }: Checkout) 
   return placeholder ? `${where} ${placeholderBranchGuidance(branch)}` : where;
 };
 
-const placeholderBranchGuidance = (branch: string) => `Its name \`${branch}\` is a placeholder OpenChamber generated, not one the user chose,`
+const placeholderBranchGuidance = (branch: string) => `Its name \`${branch}\` is a placeholder Nitro Chamber generated, not one the user chose,`
   + ' and it is not pushed yet. Name the task with work.name, passing branch too: work.name renames the branch to it.'
   + " Follow the naming the repository's other branches use (`git branch -a`); with none, `<type>/<short-kebab-case>`"
   + ' with the conventional commit types, such as `fix/login-timeout`. No tool or app prefix.'
@@ -110,7 +110,7 @@ export const RENDER_PAGE_GUIDANCE = "The openchamber_render tool draws an HTML p
   + " Use it for what UI blocks cannot show: how something looks (a proposed interface change, before and after, layout options),"
   + " or a custom drawing the block components do not cover. Never for data: charts, tables and comparisons are UI blocks, even when the user asks to see them."
   + " At most one page per answer."
-  + " A mockup of the user's own project takes its look from that project's code (theme tokens, CSS variables, styles), not from OpenChamber's theme."
+  + " A mockup of the user's own project takes its look from that project's code (theme tokens, CSS variables, styles), not from Nitro Chamber's theme."
   + " Draw a page that only shows right before your final reply, and keep the reply to what the page does not show."
   + " A choice that sets the direction of the work goes through ui with awaitAnswer (see UI blocks);"
   + " a choice between visual designs, through an html page with awaitAnswer."

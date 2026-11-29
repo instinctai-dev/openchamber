@@ -102,7 +102,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('OpenChamber desktop host update route', () => {
+describe('Nitro Chamber desktop host update route', () => {
   it('reports a restart rejection until the user retries installation', async () => {
     const desktopUpdater = {
       check: vi.fn(async () => ({ available: true, currentVersion: '1.17.0', version: '1.17.1' })),
@@ -219,7 +219,7 @@ describe('OpenChamber desktop host update route', () => {
 
     await request(app).post('/api/openchamber/update-install').expect(409, {
       code: 'DESKTOP_UPDATE_LOCAL_ONLY',
-      error: 'Update OpenChamber on the computer it runs on.',
+      error: 'Update Nitro Chamber on the computer it runs on.',
     });
     await new Promise((resolve) => setImmediate(resolve));
 
@@ -245,7 +245,7 @@ describe('OpenChamber desktop host update route', () => {
   });
 });
 
-describe('OpenChamber foreground update route', () => {
+describe('Nitro Chamber foreground update route', () => {
   it.each([false, 7, 'daemon', []])('keeps primitive instance documents as missing launch fields: %j', async (document) => {
     const { app, dependencies } = createApp();
     dependencies.fs.promises.readFile.mockResolvedValue(JSON.stringify(document));
@@ -369,7 +369,7 @@ describe('OpenChamber foreground update route', () => {
       .post('/api/openchamber/update-install')
       .expect(200, {
         success: true,
-        message: 'Update queued; OpenChamber will restart after installation completes',
+        message: 'Update queued; Nitro Chamber will restart after installation completes',
         version: '1.17.1',
         packageManager: 'npm',
         autoRestart: true,
@@ -437,7 +437,7 @@ describe('OpenChamber foreground update route', () => {
 
     expect(response.body).toEqual({
       code: 'SYSTEM_UNIT_UPDATE_MANUAL',
-      error: "OpenChamber runs as a system service (openchamber.service) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart openchamber.service.",
+      error: "Nitro Chamber runs as a system service (openchamber.service) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart openchamber.service.",
     });
     expect(childProcess.spawnSync).not.toHaveBeenCalled();
     expect(childProcess.spawn).not.toHaveBeenCalled();
@@ -586,7 +586,7 @@ describe('OpenChamber foreground update route', () => {
   });
 });
 
-describe('OpenChamber update route for a copy no package manager installed', () => {
+describe('Nitro Chamber update route for a copy no package manager installed', () => {
   beforeEach(() => {
     packageManager.isUnmanagedInstall.mockReturnValue(true);
   });
@@ -619,7 +619,7 @@ describe('OpenChamber update route for a copy no package manager installed', () 
   });
 });
 
-describe('OpenChamber update that needs a newer OpenCode', () => {
+describe('Nitro Chamber update that needs a newer OpenCode', () => {
   beforeEach(() => {
     packageManager.fetchRequiredOpenCodeVersion.mockResolvedValue('2.3.0');
   });
@@ -644,7 +644,7 @@ describe('OpenChamber update that needs a newer OpenCode', () => {
 
     await request(app).post('/api/openchamber/update-install').expect(409, {
       code: 'OPENCODE_TOO_OLD',
-      error: 'OpenChamber 1.17.1 needs OpenCode 2.3.0. This server has 2.2.6. Update OpenCode first.',
+      error: 'Nitro Chamber 1.17.1 needs OpenCode 2.3.0. This server has 2.2.6. Update OpenCode first.',
       requiredOpenCodeVersion: '2.3.0',
       openCodeVersion: '2.2.6',
     });
@@ -667,7 +667,7 @@ describe('OpenChamber update that needs a newer OpenCode', () => {
   });
 });
 
-describe('OpenChamber web update route on Windows', () => {
+describe('Nitro Chamber web update route on Windows', () => {
   it('runs the install-and-restart script from a batch file instead of a cmd.exe /c argument', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { app, dependencies } = createApp({

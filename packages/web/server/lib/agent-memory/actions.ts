@@ -223,7 +223,7 @@ export const createAgentMemoryActions = (dependencies: MemoryActionDependencies)
         enabled = false;
       }
       if (!enabled) {
-        return fail('Agent memory is switched off in OpenChamber settings', 403);
+        return fail('Agent memory is switched off in Nitro Chamber settings', 403);
       }
     }
 

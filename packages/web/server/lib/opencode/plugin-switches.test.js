@@ -18,7 +18,7 @@ afterEach(() => {
   fs.rmSync(directory, { recursive: true, force: true });
 });
 
-describe('OpenChamber plugin switch store', () => {
+describe('Nitro Chamber plugin switch store', () => {
   it('reads a missing file as nothing switched off', () => {
     const store = createPluginSwitchStore({ filePath });
 

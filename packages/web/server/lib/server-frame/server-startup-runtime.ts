@@ -87,7 +87,7 @@ export const createServerStartupRuntime = (dependencies: ServerStartupDependenci
           const send = process.send;
           if (isIpcSend(send)) {
             if (!process.connected) {
-              throw new Error('OpenChamber startup IPC channel disconnected before ready notification');
+              throw new Error('Nitro Chamber startup IPC channel disconnected before ready notification');
             }
 
             await new Promise<void>((resolveReadyNotification, rejectReadyNotification) => {
@@ -108,7 +108,7 @@ export const createServerStartupRuntime = (dependencies: ServerStartupDependenci
           const displayHost = (bindHost === '0.0.0.0' || bindHost === '::' || bindHost === '[::]')
             ? 'localhost'
             : (bindHost.includes(':') ? `[${bindHost}]` : bindHost);
-          console.log(`OpenChamber server listening on ${bindHost}:${activePort}`);
+          console.log(`Nitro Chamber server listening on ${bindHost}:${activePort}`);
           console.log(`Health check: http://${displayHost}:${activePort}/health`);
           console.log(`Web interface: http://${displayHost}:${activePort}`);
 

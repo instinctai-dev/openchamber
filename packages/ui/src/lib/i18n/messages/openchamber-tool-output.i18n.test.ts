@@ -5,7 +5,7 @@ import { openchamberToolOutputI18n } from './openchamber-tool-output.i18n';
 
 const locales = ['en', 'de', 'fr', 'nl', 'es', 'ja', 'pt-BR', 'uk', 'ko', 'pl', 'zh-CN', 'zh-TW', 'tr', 'ar', 'he'] as const;
 
-describe('OpenChamber tool output translations', () => {
+describe('Nitro Chamber tool output translations', () => {
   test('every locale has every key, filled', () => {
     const keys = Object.keys(openchamberToolOutputI18n.en).sort();
     for (const locale of locales) {

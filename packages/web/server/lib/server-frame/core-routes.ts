@@ -478,7 +478,7 @@ export const registerAuthAndAccessRoutes = (app: Application, dependencies: Auth
     getPairingTransports = () => ({ local: null, lan: null, relayAvailable: true }),
     getDirectCandidateUrls = () => [],
     getServerId = async () => null,
-    getServerLabel = () => 'OpenChamber',
+    getServerLabel = () => 'Nitro Chamber',
   } = dependencies;
   const PAIRING_REDEEM_RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
   const PAIRING_REDEEM_RATE_LIMIT_MAX_ATTEMPTS = 10;

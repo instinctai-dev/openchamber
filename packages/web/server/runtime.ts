@@ -2238,7 +2238,7 @@ const openChamberControlService = createOpenChamberControlService({
   notifyUser: async (input) => {
     const settings = await readSettingsFromDiskMigrated().catch(() => null);
     if (settings?.agentNotifyToolEnabled !== true) {
-      return { status: 403, body: { error: 'The notify tool is turned off in OpenChamber settings' } };
+      return { status: 403, body: { error: 'The notify tool is turned off in Nitro Chamber settings' } };
     }
     return pluginNotificationEmitter.emit(input);
   },
@@ -2574,7 +2574,7 @@ async function main(options: WebUiServerOptions = {}) {
     ? options.desktopUpdater
     : null;
 
-  console.log(`Starting OpenChamber on port ${port === 0 ? 'auto' : port}`);
+  console.log(`Starting Nitro Chamber on port ${port === 0 ? 'auto' : port}`);
 
   const sayTTSCapability = detectSayTtsCapability(process);
 
@@ -2610,7 +2610,7 @@ async function main(options: WebUiServerOptions = {}) {
     saveIdleStop: (setting) => persistSettings({ isolatedSpacesIdleStop: setting }),
     readPermissionDefault: async () => permissionDefaultOf((await readSettingsFromDiskMigrated())?.permissionDefaultMode),
     archive: spaceArchive,
-    userAgent: `OpenChamber/${OPENCHAMBER_VERSION}`,
+    userAgent: `Nitro Chamber/${OPENCHAMBER_VERSION}`,
   });
   const startupSettings = await readSettingsFromDiskMigrated().catch(() => null);
   if (startupSettings?.isolatedSpacesEnabled === true) {
@@ -2736,9 +2736,9 @@ async function main(options: WebUiServerOptions = {}) {
     getServerLabel: () => {
       try {
         const name = os.hostname();
-        return isString(name) && name.trim().length > 0 ? name.trim() : 'OpenChamber';
+        return isString(name) && name.trim().length > 0 ? name.trim() : 'Nitro Chamber';
       } catch {
-        return 'OpenChamber';
+        return 'Nitro Chamber';
       }
     },
     readSettingsFromDiskMigrated,

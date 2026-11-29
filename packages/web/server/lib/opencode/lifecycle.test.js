@@ -1287,18 +1287,18 @@ describe('OpenCode lifecycle', () => {
       });
       return child;
     });
-    const entry = '/Applications/OpenChamber.app/Contents/Resources/opencode-server/serve.mjs';
+    const entry = '/Applications/Nitro Chamber.app/Contents/Resources/opencode-server/serve.mjs';
     const runtime = createRuntime({
       ensureOpencodeCliEnv: vi.fn(() => entry),
       resolveManagedOpenCodeLaunchSpec: vi.fn((binary) => (binary === entry
-        ? { binary: '/Applications/OpenChamber.app/Contents/MacOS/OpenChamber', args: [entry], env: { ELECTRON_RUN_AS_NODE: '1' }, wrapperType: 'bundled-server' }
+        ? { binary: '/Applications/Nitro Chamber.app/Contents/MacOS/Nitro Chamber', args: [entry], env: { ELECTRON_RUN_AS_NODE: '1' }, wrapperType: 'bundled-server' }
         : { binary, args: [], wrapperType: null })),
     });
 
     const server = await runtime.startOpenCode();
     const [binary, args, options] = spawnMock.mock.calls[0];
 
-    expect(binary).toBe('/Applications/OpenChamber.app/Contents/MacOS/OpenChamber');
+    expect(binary).toBe('/Applications/Nitro Chamber.app/Contents/MacOS/Nitro Chamber');
     expect(args).toEqual([entry, 'serve', ...(process.platform === 'win32' ? ['--stdio'] : []), '--hostname', '127.0.0.1', '--port', '45678']);
     expect(options.env.ELECTRON_RUN_AS_NODE).toBe('1');
     expect(options.env.OPENCODE_SERVER_PASSWORD).toBe('password');
@@ -1359,7 +1359,7 @@ describe('OpenCode lifecycle', () => {
   it('strips AppImage ARGV0 from managed OpenCode launch env', async () => {
     delete process.env.OPENCODE_BINARY;
     const previousArgv0 = process.env.ARGV0;
-    process.env.ARGV0 = '/path/to/OpenChamber/OpenChamber-1.17.2-linux-x86_64.AppImage';
+    process.env.ARGV0 = '/path/to/Nitro Chamber/Nitro Chamber-1.17.2-linux-x86_64.AppImage';
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {
@@ -1390,7 +1390,7 @@ describe('OpenCode lifecycle', () => {
     }
   });
 
-  it('passes the user variables to OpenCode under the variables OpenChamber owns', async () => {
+  it('passes the user variables to OpenCode under the variables Nitro Chamber owns', async () => {
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {
@@ -1426,7 +1426,7 @@ describe('OpenCode lifecycle', () => {
     await server.close();
   });
 
-  it('adds managed OpenChamber tool environment without allowing it to replace launch invariants', async () => {
+  it('adds managed Nitro Chamber tool environment without allowing it to replace launch invariants', async () => {
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {

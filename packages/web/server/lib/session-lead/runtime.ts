@@ -85,7 +85,7 @@ const formatList = (items: readonly string[]) => items.map((item) => `- ${item}`
 
 export const sleepSummaryText = ({ sessionId, digest, children }: { sessionId: string; digest: LeadDigest | undefined; children: LeadChild[] | null }) => {
   const sections = [
-    'This lead slept past its prompt cache, so OpenChamber replaced the conversation before this point with this note instead of a model-written summary.'
+    'This lead slept past its prompt cache, so Nitro Chamber replaced the conversation before this point with this note instead of a model-written summary.'
       + ` The brief and the lead rules are still in your context, and the earlier conversation stays readable with session.messages for sessionId ${sessionId}`
       + ' as the lead rules describe. Read it when something below is not enough to go on.',
   ];

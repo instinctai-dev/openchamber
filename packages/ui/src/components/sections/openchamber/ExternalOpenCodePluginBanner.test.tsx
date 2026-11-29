@@ -65,7 +65,7 @@ describe('ExternalOpenCodePluginBanner', () => {
     }
   };
 
-  test('stays hidden when OpenChamber manages OpenCode directly', async () => {
+  test('stays hidden when Nitro Chamber manages OpenCode directly', async () => {
     const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       if (requestUrl(input).endsWith('/api/config/external-opencode-plugin')) {
         return Response.json({
@@ -135,7 +135,7 @@ describe('ExternalOpenCodePluginBanner', () => {
     });
     await flush();
 
-    expect(container.textContent).toContain(`Added OpenChamber plugin to ${GLOBAL_PATH}`);
+    expect(container.textContent).toContain(`Added Nitro Chamber plugin to ${GLOBAL_PATH}`);
     const removeButton = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Remove'));
     expect(removeButton).toBeTruthy();
 

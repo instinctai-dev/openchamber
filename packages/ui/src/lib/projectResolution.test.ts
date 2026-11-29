@@ -7,7 +7,7 @@ import { getSafeStorage } from '@/stores/utils/safeStorage';
 import { useSpacesStore } from './spaces/spaces-store';
 
 const projects = [
-  { id: 'openchamber', path: '/workspace/openchamber', label: 'OpenChamber' },
+  { id: 'openchamber', path: '/workspace/openchamber', label: 'Nitro Chamber' },
 ];
 
 describe('resolveProjectForSessionDirectory', () => {

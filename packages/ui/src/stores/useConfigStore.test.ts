@@ -1988,7 +1988,7 @@ describe('useConfigStore provider persistence', () => {
     expect(getConfigCalls).toBe(0);
   });
 
-  test('refreshes cached OpenChamber defaults after the default model changes', async () => {
+  test('refreshes cached Nitro Chamber defaults after the default model changes', async () => {
     liveAgents = [testAgent('build')];
     liveProviderId = 'first';
     persistedOpenChamberSettings = { defaultModel: 'first/first-model' };
@@ -3788,7 +3788,7 @@ describe('useConfigStore provider persistence', () => {
     expect(useConfigStore.getState().currentAgentName).toBe('custom-agent');
   });
 
-  // VS Code gives every OpenChamber webview one origin, so each config-store
+  // VS Code gives every Nitro Chamber webview one origin, so each config-store
   // write reaches every webview in every window as a StorageEvent carrying the
   // old and the new value. Persisting the catalogs made each write ~27 MB.
   test('persisted config keeps selections but no provider or agent catalogs', () => {

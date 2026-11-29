@@ -261,7 +261,7 @@ describe('createParsedStatus', () => {
         expect(english(statusOf([tool('1', 'shell'), tool('2', 'read')]).status)).toBe('reading a file');
     });
 
-    describe('OpenChamber tools', () => {
+    describe('Nitro Chamber tools', () => {
         const call = (name: string, input: ToolInput, status: 'running' | 'pending' = 'running'): Part => ({
             id: '1',
             sessionID: 'ses_1',

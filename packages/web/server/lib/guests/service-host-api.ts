@@ -44,7 +44,7 @@ const controlFailure = (cause: unknown) => {
   const status = hasIntegerStatusCode(cause) ? cause.statusCode : 500;
   const message = hasErrorMessage(cause) ? cause.message : undefined;
   if (status >= 500) console.warn('[service-host] a session call failed:', message ?? cause);
-  return fail(status, 'SESSION_FAILED', status >= 500 ? 'OpenChamber could not reach the session.' : String(message ?? 'The call was refused.'));
+  return fail(status, 'SESSION_FAILED', status >= 500 ? 'Nitro Chamber could not reach the session.' : String(message ?? 'The call was refused.'));
 };
 
 const readSession = async <Action extends SessionReadAction>(control: ServiceHostControl, action: Action, input: SessionQuery) => {

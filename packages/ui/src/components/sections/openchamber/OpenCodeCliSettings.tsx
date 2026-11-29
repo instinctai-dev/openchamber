@@ -93,7 +93,7 @@ export const OpenCodeCliSettings: React.FC = () => {
     } catch (error) {
       // SAFETY: reloadOpenCodeConfiguration is the only thrower here, and it
       // tags the Error it raises with `requiresManualRestart` for exactly this
-      // case — an external OpenCode that OpenChamber may not restart.
+      // case — an external OpenCode that Nitro Chamber may not restart.
       if ((error as Error & { requiresManualRestart?: boolean })?.requiresManualRestart) {
         toast.warning(t('settings.openchamber.opencodeCli.restart.manualRequired'));
         return;

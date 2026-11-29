@@ -53,7 +53,7 @@ public class SealedPushMessagingService extends MessagingService {
             return;
         }
 
-        String title = data.containsKey("title") ? data.get("title") : "OpenChamber";
+        String title = data.containsKey("title") ? data.get("title") : "Nitro Chamber";
         String body = "";
         String url = null;
         String opened = PushSealKey.open(this, sealed);

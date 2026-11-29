@@ -314,7 +314,7 @@ describe('SourceControlProviderCard', () => {
   const passwordInput = () => container.querySelector<HTMLInputElement>('input[type="password"]');
 
   test('a login-only card shows the service hint or user, with no token or account-switch controls', async () => {
-    const hint = 'Run forge auth login on the OpenChamber server';
+    const hint = 'Run forge auth login on the Nitro Chamber server';
     const descriptor = acmeDescriptor({
       instances: { ...acme.instances, defaultInstance: 'https://forge.example.com', multiple: false },
       auth: { methods: ['cli'], cliTransport: false, login: { kind: 'service', hint } },
@@ -486,7 +486,7 @@ describe('SourceControlProviderCard', () => {
     await mount(acmeDescriptor({
       settings: { fields: [{ id: 'instance', kind: 'instance-url', secret: false }, { id: 'region', kind: 'unknown', secret: false }] },
     }));
-    expect(container.textContent).toContain('Update OpenChamber');
+    expect(container.textContent).toContain('Update Nitro Chamber');
     expect(buttonLabels()).not.toContain('Add instance');
     expect(passwordInput()).toBeNull();
   });

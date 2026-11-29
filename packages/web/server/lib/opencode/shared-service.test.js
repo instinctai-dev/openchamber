@@ -172,7 +172,7 @@ describe('shared-service', () => {
 
   it('refuses to spawn serve --service using a bundled .mjs server launcher when no CLI is on PATH', async () => {
     await expect(connectSharedOpenCodeService({
-      binary: '/Applications/OpenChamber.app/Contents/Resources/opencode-server/server.mjs',
+      binary: '/Applications/Nitro Chamber.app/Contents/Resources/opencode-server/server.mjs',
       env: { PATH: '' },
       enterpriseMode: false,
       discoverService: async () => undefined,

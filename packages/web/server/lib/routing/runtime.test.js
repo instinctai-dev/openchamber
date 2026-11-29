@@ -390,7 +390,7 @@ describe('preserving the prompt cache', () => {
     expect((await route({ choice: 'trivial', lastAnswer: answeredBy(HARD, 20), configEntries: turnedOff })).resolved.decision.category).toBe('trivial');
   });
 
-  it('holds a session OpenChamber keeps warm without reading the OpenCode config', async () => {
+  it('holds a session Nitro Chamber keeps warm without reading the OpenCode config', async () => {
     const { resolved, readConfigEntries } = await route({ choice: 'trivial', lastAnswer: answeredBy(HARD, 50), warmSessions: ['s1'] });
     expect(resolved.decision.category).toBe('hard');
     expect(readConfigEntries).not.toHaveBeenCalled();
@@ -738,7 +738,7 @@ describe('classifier pick', () => {
     });
   });
 
-  it('uses a Gemini key saved in OpenChamber before the Google key from OpenCode, and never shows it', async () => {
+  it('uses a Gemini key saved in Nitro Chamber before the Google key from OpenCode, and never shows it', async () => {
     const own = makeRuntime({ classifierSource: 'gemini', geminiKey: 'own-g', providerKeys: { geminiKey: 'opencode-g' }, answers: {} });
     expect(await own.runtime.classifierEndpoint()).toMatchObject({ headers: { 'x-goog-api-key': 'own-g' }, format: 'gemini' });
     const state = await own.runtime.describe();

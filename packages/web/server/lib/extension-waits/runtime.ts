@@ -49,7 +49,7 @@ const RESPONSE_MAX = 256 * 1024;
 const ENDED_REASONS = {
   unavailable: 'the extension was paused or removed, or its approval to wake sessions was withdrawn',
   dropped: 'the extension no longer offers this wait',
-  unreadable: 'the extension answered its check with something OpenChamber could not read',
+  unreadable: 'the extension answered its check with something Nitro Chamber could not read',
   failing: 'every check of it failed for six hours',
 };
 
@@ -746,7 +746,7 @@ export function createExtensionWaitsRuntime({
     if (waitsOf(sessionID).length + held >= MAX_WAITS_PER_SESSION) {
       throw httpError(`This session already waits on ${MAX_WAITS_PER_SESSION} things; stop one with wait.stop first`, 409);
     }
-    if (waits.size + reservedTotal >= MAX_WAITS) throw httpError(`OpenChamber already follows ${MAX_WAITS} waits; try again once some have ended`, 409);
+    if (waits.size + reservedTotal >= MAX_WAITS) throw httpError(`Nitro Chamber already follows ${MAX_WAITS} waits; try again once some have ended`, 409);
     reservations.set(sessionID, held + 1);
     reservedTotal += 1;
     let released = false;
@@ -804,7 +804,7 @@ export function createExtensionWaitsRuntime({
         };
       }, [record.sessionID]);
     } catch (error) {
-      throw httpError(`OpenChamber could not save the wait, so it is not waiting: ${failureMessage(error) ?? error}`, 500);
+      throw httpError(`Nitro Chamber could not save the wait, so it is not waiting: ${failureMessage(error) ?? error}`, 500);
     }
     scheduleChecks();
     return { waiting: toPublicWait(record), next };
@@ -819,7 +819,7 @@ export function createExtensionWaitsRuntime({
     try {
       await drop(...ending);
     } catch (error) {
-      throw httpError(`OpenChamber could not save the stop, so the wait goes on: ${failureMessage(error) ?? error}`, 500);
+      throw httpError(`Nitro Chamber could not save the stop, so the wait goes on: ${failureMessage(error) ?? error}`, 500);
     }
     return { waiting: waitsOf(sessionID).map(toPublicWait), stopped: ending.length };
   };
