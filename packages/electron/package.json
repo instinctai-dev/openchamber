@@ -230,7 +230,7 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "openchamber",
+      "owner": "instinctai-dev",
       "repo": "openchamber"
     }
   }

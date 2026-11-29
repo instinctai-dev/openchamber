@@ -75,7 +75,7 @@ jobs:
         # package.mjs disables CSC auto-discovery on Windows when no cert is
         # configured, so electron-builder emits an unsigned NSIS installer.
         run: |
-          node ./scripts/package.mjs --win --x64
+          node ./scripts/package.mjs --win --x64 --publish never
           bun run verify:opencode-server:packaged
 
       - name: Upload installer artifact
