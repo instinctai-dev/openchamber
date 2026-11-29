@@ -26,11 +26,14 @@ FROM oven/bun:1
 # opencode-server, so it resolves the opencode CLI from PATH. Install it
 # globally and link it into /usr/local/bin (always on PATH).
 RUN bun install -g @opencode/cli@2.4.2 \
-  && ln -sf "$(bun pm -g bin)/opencode" /usr/local/bin/opencode
+  && ln -sf /usr/local/bun/install/global/node_modules/@opencode/cli/bin/opencode.exe /usr/local/bin/opencode \
+  && test -x /usr/local/bin/opencode \
+  && /usr/local/bin/opencode --version
 WORKDIR /app
 COPY --from=build /app /app
 ENV NODE_ENV=production \
-    OPENCHAMBER_HOST=0.0.0.0
+    OPENCHAMBER_HOST=0.0.0.0 \
+    OPENCODE_BINARY=/usr/local/bun/install/global/node_modules/@opencode/cli/bin/opencode.exe
 EXPOSE 10000
 WORKDIR /app/packages/web
 # Render injects PORT; default to 10000 elsewhere. --lan binds 0.0.0.0.
