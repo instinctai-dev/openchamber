@@ -19,11 +19,14 @@ COPY . .
 RUN bun install --frozen-lockfile \
   && bun -e "const r = await fetch('https://github.com/instinctai-dev/openchamber/releases/download/nitro-server-dist/nitro-server-web.tar.gz'); if (!r.ok) throw new Error('bundle download failed: ' + r.status); await Bun.write('/tmp/bundle.tar.gz', await r.arrayBuffer());" \
   && tar -xzf /tmp/bundle.tar.gz -C packages/web \
-  && rm /tmp/bundle.tar.gz \
-  && cd packages/web \
-  && bun ./scripts/prepare-opencode-server.mjs
+  && rm /tmp/bundle.tar.gz
 
 FROM oven/bun:1
+# The server runs under bun, which cannot launch the bundled node variant of
+# opencode-server, so it resolves the opencode CLI from PATH. Install it
+# globally and link it into /usr/local/bin (always on PATH).
+RUN bun install -g opencode-ai@2.4.2 \
+  && ln -sf /usr/local/bun/bin/opencode /usr/local/bin/opencode
 WORKDIR /app
 COPY --from=build /app /app
 ENV NODE_ENV=production \
