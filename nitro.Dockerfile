@@ -37,4 +37,6 @@ ENV NODE_ENV=production \
 EXPOSE 10000
 WORKDIR /app/packages/web
 # Render injects PORT; default to 10000 elsewhere. --lan binds 0.0.0.0.
-CMD ["sh", "-c", "bun --smol bin/cli.js serve --port ${PORT:-10000} --lan"]
+# --foreground: the CLI daemonizes by default, and the container's main
+# process exiting makes the host kill the instance before the port is seen.
+CMD ["sh", "-c", "bun --smol bin/cli.js serve --foreground --port ${PORT:-10000} --lan"]
