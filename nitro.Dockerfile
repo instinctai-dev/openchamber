@@ -12,14 +12,14 @@
 FROM oven/bun:1 AS build
 WORKDIR /app
 COPY . .
-# Render's free build caps at 8 GB and vite under bun would grow past it
-# (bun ignores NODE_OPTIONS heap caps), so build steps run directly with
-# `bun --smol` for the vite build instead of `bun run build:web` (whose
-# script hard-codes a 6 GB NODE_OPTIONS that bun does not enforce anyway).
+# The vite UI build needs more memory than free-tier build containers allow
+# (Render caps builds at 8 GB and it still overflowed), so the UI is built in
+# GitHub Actions (see .github/workflows/nitro-server-dist.yml) and downloaded
+# here as a rolling release asset. Only bun install runs in this image.
 RUN bun install --frozen-lockfile \
-  && cd packages/web \
-  && bun run build:server \
-  && bun --smol x vite build
+  && bun -e "const r = await fetch('https://github.com/instinctai-dev/openchamber/releases/download/nitro-server-dist/nitro-server-web.tar.gz'); if (!r.ok) throw new Error('bundle download failed: ' + r.status); await Bun.write('/tmp/bundle.tar.gz', await r.arrayBuffer());" \
+  && tar -xzf /tmp/bundle.tar.gz -C packages/web \
+  && rm /tmp/bundle.tar.gz
 
 FROM oven/bun:1
 WORKDIR /app
