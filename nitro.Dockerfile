@@ -25,8 +25,8 @@ FROM oven/bun:1
 # The server runs under bun, which cannot launch the bundled node variant of
 # opencode-server, so it resolves the opencode CLI from PATH. Install it
 # globally and link it into /usr/local/bin (always on PATH).
-RUN bun install -g opencode-ai@2.4.2 \
-  && ln -sf /usr/local/bun/bin/opencode /usr/local/bin/opencode
+RUN bun install -g @opencode/cli@2.4.2 \
+  && ln -sf "$(bun pm -g bin)/opencode" /usr/local/bin/opencode
 WORKDIR /app
 COPY --from=build /app /app
 ENV NODE_ENV=production \
