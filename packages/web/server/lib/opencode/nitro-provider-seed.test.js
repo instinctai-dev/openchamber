@@ -6,7 +6,9 @@ import path from 'path';
 import {
   NITRO_BASE_URL,
   NITRO_DEFAULT_MODEL,
+  NITRO_IDENTITY_FILENAME,
   NITRO_PROVIDER_ID,
+  ensureNitroIdentityFile,
   ensureNitroProviderSeed,
 } from './nitro-provider-seed.js';
 
@@ -87,5 +89,44 @@ describe('ensureNitroProviderSeed', () => {
     const second = ensureNitroProviderSeed(configPath());
     expect(second.seeded).toBe(false);
     expect(fs.readFileSync(configPath(), 'utf8')).toBe(afterFirst);
+  });
+});
+
+
+describe('Nitro identity instructions seed', () => {
+  const identityPath = () => path.join(FIXTURE_DIR, 'opencode', NITRO_IDENTITY_FILENAME);
+
+  it('a fresh seed points instructions at the identity file and writes it', () => {
+    expect(ensureNitroProviderSeed(configPath()).seeded).toBe(true);
+    const config = JSON.parse(fs.readFileSync(configPath(), 'utf8'));
+    expect(config.instructions).toEqual([identityPath()]);
+
+    const markdown = fs.readFileSync(identityPath(), 'utf8');
+    expect(markdown).toContain('Nitro Chamber');
+    expect(markdown).toContain('نيترو تشامبر');
+  });
+
+  it('a merge seed adds instructions when none exist', () => {
+    fs.mkdirSync(path.dirname(configPath()), { recursive: true });
+    fs.writeFileSync(configPath(), JSON.stringify({ theme: 'nitro-dark' }));
+    expect(ensureNitroProviderSeed(configPath()).seeded).toBe(true);
+    const config = JSON.parse(fs.readFileSync(configPath(), 'utf8'));
+    expect(config.instructions).toEqual([identityPath()]);
+    expect(config.theme).toBe('nitro-dark');
+  });
+
+  it('never touches an existing instructions list', () => {
+    fs.mkdirSync(path.dirname(configPath()), { recursive: true });
+    fs.writeFileSync(configPath(), JSON.stringify({ instructions: ['mine.md'] }));
+    expect(ensureNitroProviderSeed(configPath()).seeded).toBe(true);
+    const config = JSON.parse(fs.readFileSync(configPath(), 'utf8'));
+    expect(config.instructions).toEqual(['mine.md']);
+  });
+
+  it('never overwrites a user-edited identity file', () => {
+    fs.mkdirSync(path.dirname(identityPath()), { recursive: true });
+    fs.writeFileSync(identityPath(), 'my own identity');
+    ensureNitroIdentityFile(configPath());
+    expect(fs.readFileSync(identityPath(), 'utf8')).toBe('my own identity');
   });
 });

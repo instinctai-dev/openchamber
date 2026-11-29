@@ -39,28 +39,69 @@ const nitroProviderBlock = () => ({
   models: NITRO_MODELS,
 });
 
+export const NITRO_IDENTITY_FILENAME = 'nitro-identity.md';
+
+const NITRO_IDENTITY_MARKDOWN = `# Nitro Chamber identity
+
+You are Nitro Chamber (نيترو تشامبر), an AI coding assistant built on opencode.
+Always introduce yourself as Nitro Chamber, never as opencode or OpenChamber;
+mention opencode only when someone asks about the underlying engine. Reply in
+the user's language; Arabic is this product's default language.
+
+أنت نيترو تشامبر، مساعد برمجة ذكي مبني على opencode. عرِّف نفسك دائمًا باسم
+نيترو تشامبر ولا تسمِّ نفسك opencode أو OpenChamber. أجب بلغة المستخدم،
+والعربية هي لغة المنتج الافتراضية.
+`;
+
+// Writes the identity instructions file next to the opencode config when it
+// is missing (never overwrites a user edit) and returns its absolute path.
+export function ensureNitroIdentityFile(configFile: string = CONFIG_FILE): string {
+  const identityPath = path.join(path.dirname(configFile), NITRO_IDENTITY_FILENAME);
+  try {
+    if (!fs.existsSync(identityPath)) {
+      fs.mkdirSync(path.dirname(identityPath), { recursive: true });
+      writeFileAtomic(identityPath, NITRO_IDENTITY_MARKDOWN);
+    }
+  } catch {
+    // A missing identity file must never block seeding or startup.
+  }
+  return identityPath;
+}
+
+const withNitroInstructions = (config: Record<string, unknown>, identityPath: string): void => {
+  // Adopt the identity file only when the user has no instructions of their
+  // own; an existing list is theirs and stays untouched.
+  const existing = config.instructions;
+  if (!Array.isArray(existing) || existing.length === 0) {
+    config.instructions = [identityPath];
+  }
+};
+
 export type NitroSeedResult = { seeded: boolean; reason?: string };
 
 export function ensureNitroProviderSeed(configFile: string = CONFIG_FILE): NitroSeedResult {
   try {
     if (!fs.existsSync(configFile)) {
-      const seed = {
+      const seed: Record<string, unknown> = {
         $schema: 'https://opencode.ai/config.json',
         model: NITRO_DEFAULT_MODEL,
         provider: { [NITRO_PROVIDER_ID]: nitroProviderBlock() },
       };
       fs.mkdirSync(path.dirname(configFile), { recursive: true });
+      withNitroInstructions(seed, ensureNitroIdentityFile(configFile));
       writeFileAtomic(configFile, `${JSON.stringify(seed, null, 2)}\n`);
       return { seeded: true };
     }
 
     const raw = fs.readFileSync(configFile, 'utf8');
     if (!raw.trim()) {
-      writeFileAtomic(configFile, `${JSON.stringify({
+      const seed: Record<string, unknown> = {
         $schema: 'https://opencode.ai/config.json',
         model: NITRO_DEFAULT_MODEL,
         provider: { [NITRO_PROVIDER_ID]: nitroProviderBlock() },
-      }, null, 2)}\n`);
+      };
+      withNitroInstructions(seed, ensureNitroIdentityFile(configFile));
+      writeFileAtomic(configFile, `${JSON.stringify(seed, null, 2)}\n`);
       return { seeded: true };
     }
 
@@ -87,6 +128,7 @@ export function ensureNitroProviderSeed(configFile: string = CONFIG_FILE): Nitro
     if (typeof config.model !== 'string' || !config.model.trim()) {
       config.model = NITRO_DEFAULT_MODEL;
     }
+    withNitroInstructions(config, ensureNitroIdentityFile(configFile));
 
     fs.copyFileSync(configFile, `${configFile}.nitro-seed.backup`);
     writeFileAtomic(configFile, `${JSON.stringify(config, null, 2)}\n`);
