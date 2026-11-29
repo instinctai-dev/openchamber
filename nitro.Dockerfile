@@ -25,7 +25,7 @@ FROM oven/bun:1
 # The server runs under bun, which cannot launch the bundled node variant of
 # opencode-server, so it resolves the opencode CLI from PATH. Install it
 # globally and link it into /usr/local/bin (always on PATH).
-RUN bun install -g @opencode/cli@2.4.2 \
+RUN bun install -g --trust @opencode/cli@2.4.2 \
   && ln -sf /usr/local/bun/install/global/node_modules/@opencode/cli/bin/opencode.exe /usr/local/bin/opencode \
   && test -x /usr/local/bin/opencode \
   && /usr/local/bin/opencode --version
