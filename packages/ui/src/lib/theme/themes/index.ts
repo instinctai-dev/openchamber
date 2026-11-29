@@ -6,16 +6,22 @@ import flexokiLightRaw from './flexoki-light.json';
 import flexokiDarkRaw from './flexoki-dark.json';
 import openchamberLightRaw from './openchamber-light.json';
 import openchamberDarkRaw from './openchamber-dark.json';
+import nitroLightRaw from './nitro-light.json';
+import nitroDarkRaw from './nitro-dark.json';
 
 const flexokiLightTheme = withPrColors(requireTheme(flexokiLightRaw));
 const flexokiDarkTheme = withPrColors(requireTheme(flexokiDarkRaw));
 const openchamberLightTheme = withPrColors(requireTheme(openchamberLightRaw));
 const openchamberDarkTheme = withPrColors(requireTheme(openchamberDarkRaw));
+const nitroLightTheme = withPrColors(requireTheme(nitroLightRaw));
+const nitroDarkTheme = withPrColors(requireTheme(nitroDarkRaw));
 
-export const DEFAULT_LIGHT_THEME_ID = 'openchamber-light' as const;
-export const DEFAULT_DARK_THEME_ID = 'openchamber-dark' as const;
+export const DEFAULT_LIGHT_THEME_ID = 'nitro-light' as const;
+export const DEFAULT_DARK_THEME_ID = 'nitro-dark' as const;
 
 export const themes: Theme[] = [
+  nitroLightTheme,
+  nitroDarkTheme,
   openchamberLightTheme,
   openchamberDarkTheme,
   flexokiLightTheme,

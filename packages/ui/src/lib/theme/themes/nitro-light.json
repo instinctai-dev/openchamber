@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "id": "nitro-light",
+    "name": "Nitro Light",
+    "variant": "light",
+    "description": "Cream and red Claude-like theme for the Nitro fork (light)",
+    "version": "1.0.0",
+    "author": "instinctai-dev",
+    "tags": [
+      "light",
+      "brand",
+      "cream",
+      "red"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#c13b2e",
+      "foreground": "#fdf8ef",
+      "hover": "#a93226",
+      "active": "#922a20",
+      "muted": "#c13b2e80"
+    },
+    "surface": {
+      "background": "#fdfbf3",
+      "foreground": "#29261f",
+      "muted": "#f8f4e9",
+      "mutedForeground": "#66624f",
+      "elevated": "#f6f2e8",
+      "overlay": "#39342220",
+      "subtle": "#faf7ec"
+    },
+    "interactive": {
+      "border": "#e5e1debf",
+      "selection": "#26252120",
+      "borderHover": "#cbc7c2",
+      "focusRing": "#c13b2e40",
+      "cursor": "#393a34",
+      "hover": "#0000000a",
+      "active": "#00000014"
+    },
+    "status": {
+      "error": "#b7493f",
+      "warning": "#886914",
+      "success": "#517734",
+      "successForeground": "#ffffff",
+      "info": "#2c6ebd"
+    },
+    "syntax": {
+      "base": {
+        "background": "#faf9f7",
+        "comment": "#6c826c",
+        "keyword": "#15764e",
+        "string": "#c25f4b",
+        "number": "#177b8f",
+        "function": "#4e8b18",
+        "variable": "#bb782a",
+        "type": "#0e8294",
+        "operator": "#b94d50"
+      },
+      "tokens": {
+        "stringEscape": "#393a32",
+        "variableProperty": "#9a8402",
+        "className": "#5567b6",
+        "punctuation": "#6b6b61",
+        "url": "#136aad"
+      },
+      "highlights": {
+        "diffAdded": "#1f8a36",
+        "diffRemoved": "#c4413b",
+        "diffModified": "#2d7d8c",
+        "diffModifiedBackground": "#2d7d8c20"
+      }
+    },
+    "pr": {
+      "blocked": "#b35017",
+      "merged": "#795cbc"
+    },
+    "chat": {
+      "userMessageBackground": "#f3e9e3",
+      "divider": "#d8d5d0",
+      "background": "#fdfcfa"
+    },
+    "markdown": {
+      "link": "#2a707e",
+      "linkHover": "#296aa3",
+      "inlineCode": "#32613c",
+      "blockquote": "#6b6b63",
+      "listMarker": "#1e754f99",
+      "italic": "#262521",
+      "blockquoteBorder": "#d8d5d0",
+      "inlineCodeBackground": "#ecebe7"
+    },
+    "tools": {
+      "border": "#d8d5d073",
+      "icon": "#696960",
+      "title": "#262521",
+      "description": "#696960",
+      "edit": {
+        "addedBackground": "#1f8a3625",
+        "removedBackground": "#c4413b25",
+        "lineNumber": "#696960"
+      }
+    }
+  },
+  "config": {
+    "transitions": {
+      "fast": "150ms ease",
+      "normal": "250ms ease",
+      "slow": "350ms ease"
+    },
+    "fonts": {
+      "sans": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "mono": "ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+      "heading": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif"
+    }
+  }
+}
