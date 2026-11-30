@@ -1,27 +1,38 @@
 name: Nitro keepalive
 
-# Pings the Render free-tier deployment so it does not spin down after
-# ~15 minutes idle. Runs every 10 minutes. GitHub's scheduler can delay
-# runs by a few minutes under load; that is fine for this purpose.
+# Keeps the Render free-tier deployment warm. Render spins the instance down
+# after ~15 minutes idle, and every spin-down WIPES the ephemeral disk
+# (sessions, projects, cloned repos, JWT secret) - so staying warm matters.
+#
+# GitHub delays/coalesces high-frequency cron schedules badly (a */10 cron
+# fired roughly every 90 minutes in practice), so instead each run starts
+# hourly and loops: one ping every 4 minutes for ~56 minutes. Even if the
+# hourly schedule fires late, coverage gaps stay short.
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: nitro-keepalive
+  cancel-in-progress: false
 
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 65
     steps:
-      - name: Ping the Nitro Chamber server
+      - name: Ping the Nitro Chamber server every 4 minutes
         run: |
           url="https://nitro-chamber-3gcv.onrender.com/"
-          for attempt in 1 2 3; do
+          for i in $(seq 1 14); do
             code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 100 "$url" || true)
-            echo "attempt $attempt: HTTP $code"
-            if [ "$code" = "200" ]; then exit 0; fi
-            sleep 10
+            echo "ping $i: HTTP $code"
+            if [ "$code" != "200" ] && [ "$i" = "14" ]; then
+              echo "server not answering 200"
+              exit 1
+            fi
+            [ "$i" = "14" ] && break
+            sleep 240
           done
-          echo "server did not answer with 200 after 3 attempts"
-          exit 1
