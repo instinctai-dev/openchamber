@@ -1,0 +1,27 @@
+name: Nitro keepalive
+
+# Pings the Render free-tier deployment so it does not spin down after
+# ~15 minutes idle. Runs every 10 minutes. GitHub's scheduler can delay
+# runs by a few minutes under load; that is fine for this purpose.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the Nitro Chamber server
+        run: |
+          url="https://nitro-chamber-3gcv.onrender.com/"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 100 "$url" || true)
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "server did not answer with 200 after 3 attempts"
+          exit 1
